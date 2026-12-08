@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Contracts\View\View;
+
+class AboutController extends Controller
+{
+    /**
+     * Display the About Us page.
+     */
+    public function __invoke(): View
+    {
+        return view('pages.about');
+    }
+}
