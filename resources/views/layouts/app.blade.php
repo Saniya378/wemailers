@@ -7,13 +7,45 @@
 
     <title>@yield('title', 'WeMailers Pvt. Ltd. — Digital Marketing Agency')</title>
     <meta name="description" content="@yield('meta_description', 'WeMailers Pvt. Ltd. is a corporate digital marketing agency serving international businesses.')">
+    <link rel="canonical" href="{{ url()->current() }}">
 
-    {{-- Google Fonts: Manrope & Inter --}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    {{-- Open Graph & Social Metadata --}}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WeMailers Pvt. Ltd.">
+    <meta property="og:title" content="@yield('title', 'WeMailers Pvt. Ltd. — Digital Marketing Agency')">
+    <meta property="og:description" content="@yield('meta_description', 'WeMailers Pvt. Ltd. is a corporate digital marketing agency serving international businesses.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/wemailers-logo.png') }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="alternate icon" type="image/png" href="{{ asset('images/wemailers-logo.png') }}">
+
+    {{-- Organization Structured Data --}}
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => 'WeMailers Pvt. Ltd.',
+            'url' => 'https://wemailers.com',
+            'logo' => asset('images/wemailers-logo.png'),
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    @php
+        $ga4MeasurementId = \App\Models\Setting::getValue('ga4_measurement_id');
+    @endphp
+    @if (app()->isProduction() && ! empty($ga4MeasurementId))
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($ga4MeasurementId) }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', @json($ga4MeasurementId));
+        </script>
+    @endif
 
     @stack('head')
 </head>
@@ -33,6 +65,18 @@
     </main>
 
     <x-footer />
+
+    {{-- Back to Top Button --}}
+    <button
+        type="button"
+        data-back-to-top
+        aria-label="Back to top"
+        class="fixed bottom-6 right-6 z-40 hidden h-11 w-11 items-center justify-center rounded-full bg-brand-primary text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-primary-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+    >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+    </button>
 
     @stack('scripts')
 </body>

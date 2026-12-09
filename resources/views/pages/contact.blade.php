@@ -15,7 +15,7 @@
             <div class="grid gap-10 lg:grid-cols-12">
                 {{-- Left: Contact Form --}}
                 <div class="lg:col-span-7">
-                    <div class="rounded-2xl border border-surface-border bg-white p-6 shadow-xs sm:p-8">
+                    <div class="rounded-xl border border-surface-border bg-white p-6 sm:p-8">
                         <h2 class="font-display text-2xl font-extrabold text-brand-navy">Send Us an Inquiry</h2>
                         <p class="mt-2 text-sm text-slate-600">
                             Fields marked with <span class="text-rose-600">*</span> are required.
@@ -51,6 +51,12 @@
                         <form method="POST" action="{{ route('contact.store') }}" class="mt-6 space-y-5">
                             @csrf
 
+                            {{-- Honeypot field to deter automated spam submissions --}}
+                            <div class="hidden" aria-hidden="true">
+                                <label for="company_fax_hp">Leave this field blank</label>
+                                <input id="company_fax_hp" name="company_fax_hp" type="text" value="" tabindex="-1" autocomplete="off">
+                            </div>
+
                             <div class="grid gap-5 sm:grid-cols-2">
                                 <div>
                                     <label for="name" class="block text-sm font-semibold text-brand-navy">
@@ -65,7 +71,7 @@
                                         autocomplete="name"
                                         aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
                                         @error('name') aria-describedby="name-error" @enderror
-                                        class="mt-2 block w-full rounded-xl border {{ $errors->has('name') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none"
+                                        class="mt-2 block w-full rounded-xl border {{ $errors->has('name') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
                                         placeholder="Your full name"
                                     >
                                     @error('name')
@@ -86,7 +92,7 @@
                                         autocomplete="email"
                                         aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
                                         @error('email') aria-describedby="email-error" @enderror
-                                        class="mt-2 block w-full rounded-xl border {{ $errors->has('email') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none"
+                                        class="mt-2 block w-full rounded-xl border {{ $errors->has('email') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
                                         placeholder="you@company.com"
                                     >
                                     @error('email')
@@ -108,7 +114,7 @@
                                         autocomplete="organization"
                                         aria-invalid="{{ $errors->has('company') ? 'true' : 'false' }}"
                                         @error('company') aria-describedby="company-error" @enderror
-                                        class="mt-2 block w-full rounded-xl border {{ $errors->has('company') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none"
+                                        class="mt-2 block w-full rounded-xl border {{ $errors->has('company') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
                                         placeholder="Company name (optional)"
                                     >
                                     @error('company')
@@ -126,7 +132,7 @@
                                         required
                                         aria-invalid="{{ $errors->has('service_interest') ? 'true' : 'false' }}"
                                         @error('service_interest') aria-describedby="service-error" @enderror
-                                        class="mt-2 block w-full rounded-xl border {{ $errors->has('service_interest') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none"
+                                        class="mt-2 block w-full rounded-xl border {{ $errors->has('service_interest') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
                                     >
                                         <option value="" disabled @selected(old('service_interest', $selectedService) === '')>
                                             Select a service
@@ -154,7 +160,7 @@
                                     required
                                     aria-invalid="{{ $errors->has('message') ? 'true' : 'false' }}"
                                     @error('message') aria-describedby="message-error" @enderror
-                                    class="mt-2 block w-full rounded-xl border {{ $errors->has('message') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none"
+                                    class="mt-2 block w-full rounded-xl border {{ $errors->has('message') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
                                     placeholder="Share your goals, current email platform, or timeline..."
                                 >{{ old('message') }}</textarea>
                                 @error('message')
@@ -177,9 +183,9 @@
                     </div>
                 </div>
 
-                {{-- Right: Verified Business Info & Discovery Call CTA --}}
+                {{-- Right: Verified Business Info & Project Inquiry CTA --}}
                 <div class="space-y-6 lg:col-span-5">
-                    <div class="rounded-2xl border border-surface-border bg-white p-6 shadow-xs sm:p-8">
+                    <div class="rounded-xl border border-surface-border bg-white p-6 sm:p-8">
                         <h2 class="font-display text-xl font-extrabold text-brand-navy">Business Information</h2>
                         <dl class="mt-5 space-y-4 text-sm">
                             <div>
@@ -187,39 +193,27 @@
                                 <dd class="mt-1 font-semibold text-brand-navy">WeMailers Pvt. Ltd.</dd>
                             </div>
                             <div>
-                                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Website</dt>
-                                <dd class="mt-1">
-                                    <a
-                                        href="https://wemailers.com"
-                                        class="font-medium text-brand-primary transition-colors hover:text-brand-primary-hover"
-                                        rel="noopener noreferrer"
-                                    >
-                                        https://wemailers.com
-                                    </a>
-                                </dd>
-                            </div>
-                            <div>
                                 <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Service Scope</dt>
                                 <dd class="mt-1 text-slate-600">International B2B &amp; D2C Digital Marketing</dd>
                             </div>
                             <div class="border-t border-surface-border pt-4">
-                                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Direct Contact Details</dt>
-                                <dd class="mt-1 text-xs leading-relaxed text-slate-500">
-                                    Verified business email, phone number, and office address placeholders — add official details here once finalized.
+                                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Direct Inquiries</dt>
+                                <dd class="mt-1 text-xs leading-relaxed text-slate-600">
+                                    Submit your project details using the inquiry form and our team will respond with next steps.
                                 </dd>
                             </div>
                         </dl>
                     </div>
 
-                    <div class="rounded-2xl bg-brand-navy p-6 text-white shadow-md sm:p-8">
-                        <span class="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-teal">
-                            Discovery Call
-                        </span>
-                        <h2 class="mt-4 font-display text-xl font-extrabold text-white">
-                            Looking to Schedule a Discovery Call?
+                    <div class="rounded-xl bg-brand-navy p-6 text-white sm:p-8">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal">
+                            Project Inquiries
+                        </p>
+                        <h2 class="mt-3 font-display text-xl font-extrabold text-white">
+                            Ready to Discuss Your Project?
                         </h2>
                         <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
-                            Select your primary service interest in the form and briefly describe your current email stack and objectives so our team can prepare for an initial conversation.
+                            Select your primary service interest in the form and briefly describe your current email stack and objectives so our team can respond with clear next steps.
                         </p>
                         <div class="mt-6">
                             <a

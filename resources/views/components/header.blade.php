@@ -8,26 +8,27 @@
     ];
 @endphp
 
-<header class="sticky top-0 z-50 border-b border-surface-border/80 bg-white/95 backdrop-blur-md">
-    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+<header data-site-header class="sticky top-0 z-50 border-b border-surface-border bg-white/95 text-brand-navy backdrop-blur-lg transition-shadow duration-200">
+    <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {{-- Brand --}}
         <a
             href="{{ route('home') }}"
-            class="inline-flex items-center rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
+            class="inline-flex items-center rounded-lg py-1 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
             aria-label="WeMailers Pvt. Ltd. — Home"
         >
             <x-brand-logo variant="dark" size="md" />
         </a>
 
         {{-- Desktop Navigation --}}
-        <nav class="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+        <nav class="hidden items-center gap-7 md:flex" aria-label="Primary Navigation">
             @foreach ($navLinks as $link)
                 <a
                     href="{{ $link['href'] }}"
+                    @if ($link['active']) aria-current="page" @endif
                     @class([
-                        'relative py-1 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary',
-                        'text-brand-primary' => $link['active'],
-                        'text-slate-600 hover:text-brand-navy' => ! $link['active'],
+                        'relative py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary',
+                        'text-brand-primary font-semibold after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-brand-primary' => $link['active'],
+                        'text-gray-700 hover:text-brand-primary' => ! $link['active'],
                     ])
                 >
                     {{ $link['label'] }}
@@ -39,7 +40,7 @@
         <div class="hidden items-center gap-3 md:flex">
             <a
                 href="{{ route('contact') }}"
-                class="inline-flex items-center justify-center rounded-lg bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-primary-hover hover:shadow-md active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                class="inline-flex items-center justify-center rounded-full bg-brand-primary px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-brand-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
             >
                 Get in Touch
             </a>
@@ -52,7 +53,7 @@
             aria-expanded="false"
             aria-controls="mobile-navigation"
             aria-label="Toggle navigation menu"
-            class="inline-flex items-center justify-center rounded-lg border border-surface-border p-2.5 text-brand-navy transition-colors hover:bg-surface-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:hidden"
+            class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white/80 p-2.5 text-brand-navy transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:hidden"
         >
             <svg data-icon-open class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -67,26 +68,27 @@
     <div
         id="mobile-navigation"
         data-mobile-menu
-        class="hidden border-t border-surface-border bg-white md:hidden"
+        class="hidden border-t border-slate-200 bg-slate-50 md:hidden"
     >
         <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6" aria-label="Mobile Navigation">
             @foreach ($navLinks as $link)
                 <a
                     href="{{ $link['href'] }}"
+                    @if ($link['active']) aria-current="page" @endif
                     @class([
                         'rounded-lg px-3 py-2.5 text-base font-medium transition-colors',
-                        'bg-surface-light text-brand-primary' => $link['active'],
-                        'text-slate-700 hover:bg-surface-light hover:text-brand-navy' => ! $link['active'],
+                        'bg-white text-brand-primary font-semibold shadow-2xs' => $link['active'],
+                        'text-slate-700 hover:bg-white hover:text-brand-navy' => ! $link['active'],
                     ])
                 >
                     {{ $link['label'] }}
                 </a>
             @endforeach
 
-            <div class="mt-3 border-t border-surface-border pt-3">
+            <div class="mt-3 border-t border-slate-200 pt-3">
                 <a
                     href="{{ route('contact') }}"
-                    class="inline-flex w-full items-center justify-center rounded-lg bg-brand-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-primary-hover"
+                    class="inline-flex w-full items-center justify-center rounded-lg bg-brand-navy px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-primary"
                 >
                     Get in Touch
                 </a>

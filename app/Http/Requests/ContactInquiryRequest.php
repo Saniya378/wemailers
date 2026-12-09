@@ -16,12 +16,12 @@ class ContactInquiryRequest extends FormRequest
     public static function serviceOptions(): array
     {
         return [
-            'Email Marketing Strategy',
-            'Lifecycle & CRM Automation',
-            'Deliverability & Infrastructure',
-            'Audience Segmentation',
-            'Conversion Copy & Email Design',
-            'Analytics & Retention Optimization',
+            'Email Marketing',
+            'Marketing Automation',
+            'Social Media Management',
+            'SEO & Content Marketing',
+            'Paid Advertising',
+            'Email Deliverability',
             'General Inquiry',
         ];
     }

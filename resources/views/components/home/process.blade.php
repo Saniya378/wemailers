@@ -1,56 +1,52 @@
 @php
-    $steps = [
+    $stages = [
         [
-            'step' => '01',
-            'title' => 'Discovery & Audit',
-            'description' => 'We review your current ESP setup, domain health, audience segments, and conversion goals to identify immediate opportunities.',
+            'title' => 'Audit & Architecture',
+            'description' => 'We inspect your ESP, CRM, domain authentication, and list health to surface quick wins and structural gaps.',
+            'icon' => 'M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z',
         ],
         [
-            'step' => '02',
-            'title' => 'Strategy & Roadmap',
-            'description' => 'We map out a prioritized plan covering deliverability fixes, core lifecycle flows, and ongoing campaign themes.',
+            'title' => 'Strategy & Creative',
+            'description' => 'Clear campaign calendars, segmentation logic, and conversion-focused copywriting tailored to your buyers.',
+            'icon' => 'M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z',
         ],
         [
-            'step' => '03',
-            'title' => 'Build, QA & Launch',
-            'description' => 'Our team writes, designs, and tests responsive templates and automation logic across email clients before going live.',
+            'title' => 'Deliverability & QA',
+            'description' => 'SPF, DKIM, and DMARC verification alongside cross-client rendering checks and automation branch testing.',
+            'icon' => 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z',
         ],
         [
-            'step' => '04',
-            'title' => 'Test, Refine & Scale',
-            'description' => 'We monitor engagement, run structured A/B experiments, and continuously refine targeting and messaging.',
+            'title' => 'Optimize & Scale',
+            'description' => 'Structured A/B testing on subject lines, send timing, and creative to compound engagement over time.',
+            'icon' => 'M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941',
         ],
     ];
 @endphp
 
-<section id="process" class="scroll-mt-20 bg-white py-16 sm:py-20 lg:py-24">
+<section id="process" class="scroll-mt-20 border-t border-surface-border bg-surface-light py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <x-section-heading
-            eyebrow="Our Process"
-            title="How We Work With Your Team"
-            description="A transparent, four-stage workflow designed to move from audit to measurable execution without friction."
-            data-reveal
-        />
+        <div class="reveal max-w-2xl">
+            <span class="inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary">
+                How We Work
+            </span>
+            <h2 class="mt-4 font-display text-3xl font-extrabold tracking-[-0.025em] text-brand-navy sm:text-4xl">
+                Four clear stages from audit to scale.
+            </h2>
+        </div>
 
-        <div class="relative mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-4" data-reveal>
-            {{-- Subtle horizontal connector line on desktop --}}
-            <div class="pointer-events-none absolute left-10 right-10 top-11 hidden h-px bg-surface-border lg:block" aria-hidden="true"></div>
-
-            @foreach ($steps as $item)
-                <div class="relative rounded-2xl border border-surface-border bg-surface-light/50 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/35 hover:bg-white hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                    <div class="flex items-center justify-between">
-                        <span class="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary font-display text-sm font-extrabold text-white shadow-xs">
-                            {{ $item['step'] }}
-                        </span>
-                        <span class="h-2 w-2 rounded-full bg-brand-teal" aria-hidden="true"></span>
-                    </div>
-
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach ($stages as $stage)
+                <div class="reveal group rounded-2xl border border-surface-border bg-white p-6 shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-brand-primary/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary transition-colors group-hover:bg-brand-primary group-hover:text-white">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ $stage['icon'] }}" />
+                        </svg>
+                    </span>
                     <h3 class="mt-5 font-display text-lg font-bold text-brand-navy">
-                        {{ $item['title'] }}
+                        {{ $stage['title'] }}
                     </h3>
-
-                    <p class="mt-2.5 text-[15px] leading-[1.65] text-slate-600">
-                        {{ $item['description'] }}
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                        {{ $stage['description'] }}
                     </p>
                 </div>
             @endforeach

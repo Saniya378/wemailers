@@ -13,13 +13,12 @@
 
 <div {{ $attributes->merge(['class' => "max-w-3xl {$alignmentClasses}"]) }}>
     @if ($eyebrow)
-        <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-primary">
-            <span class="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true"></span>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
             {{ $eyebrow }}
         </p>
     @endif
 
-    <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
+    <h2 class="mt-3 font-display text-3xl font-extrabold tracking-[-0.025em] text-brand-navy sm:text-4xl">
         {{ $title }}
     </h2>
 

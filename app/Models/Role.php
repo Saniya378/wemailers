@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Role extends Model
+{
+    public const SUPER_ADMIN = 'super-admin';
+
+    public const ADMIN = 'admin';
+
+    public const PROJECT_MANAGER = 'project-manager';
+
+    public const ACCOUNT_MANAGER = 'account-manager';
+
+    public const FINANCE_MANAGER = 'finance-manager';
+
+    public const TEAM_MEMBER = 'team-member';
+
+    public const CLIENT = 'client';
+
+    protected $fillable = [
+        'name',
+        'slug',
+        'description',
+    ];
+
+    public function permissions(): BelongsToMany
+    {
+        return $this->belongsToMany(Permission::class);
+    }
+
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
+}

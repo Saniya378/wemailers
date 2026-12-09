@@ -12,12 +12,21 @@ class HomePageTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('WeMailers Pvt. Ltd.');
-        $response->assertSee('About WeMailers');
         $response->assertSee('Our Services');
-        $response->assertSee('Why Choose WeMailers');
-        $response->assertSee('Our Process');
-        $response->assertSee('Meet Our Team');
+        $response->assertSee('Email Marketing');
+        $response->assertSee('Marketing Automation');
+        $response->assertSee('Social Media Management');
+        $response->assertSee('SEO &amp; Content Marketing', false);
+        $response->assertSee('Paid Advertising');
+        $response->assertSee('Email Deliverability');
+        $response->assertSee('About WeMailers');
         $response->assertSee('Our Team');
+        $response->assertSee('Babar Faqir');
+        $response->assertSee('Marifat Karim');
+        $response->assertSee('Muzaffar Faqir');
+        $response->assertSee('images/wemailers-logo.png');
+        $response->assertSee('images/hero-agency.jpg');
+        $response->assertSee('images/about-collaboration.jpg');
         $response->assertSee('href="'.route('team').'"', false);
         $response->assertSee('id="team"', false);
         $response->assertDontSee('Case Studies');

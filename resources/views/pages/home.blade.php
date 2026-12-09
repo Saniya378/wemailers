@@ -5,10 +5,12 @@
 
 @section('content')
     <x-home.hero />
-    <x-home.about />
     <x-home.services />
     <x-home.why-choose />
+    <x-home.achievements />
     <x-home.process />
+    <x-home.about />
+    <x-home.standards />
     <x-home.team />
     <x-home.cta />
 @endsection
