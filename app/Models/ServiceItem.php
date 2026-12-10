@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Storage;
 
 class ServiceItem extends Model
 {
@@ -78,11 +77,11 @@ class ServiceItem extends Model
             return $this->image_path;
         }
 
-        if (str_starts_with($this->image_path, 'images/')) {
+        if (str_starts_with($this->image_path, 'images/') || str_starts_with($this->image_path, 'storage/')) {
             return asset($this->image_path);
         }
 
-        return Storage::disk('public')->url($this->image_path);
+        return asset('storage/'.ltrim($this->image_path, '/'));
     }
 
     /**
@@ -174,7 +173,7 @@ class ServiceItem extends Model
                     'Higher early-stage activation and retention',
                     'Scalable lifecycle coverage as subscriber volume grows',
                 ],
-                'sort_order' => 2,
+                'sort_order' => 3,
                 'is_active' => true,
             ],
             [
@@ -196,7 +195,7 @@ class ServiceItem extends Model
                     'Stronger organic visibility and audience trust',
                     'Cohesive messaging between social and email touchpoints',
                 ],
-                'sort_order' => 3,
+                'sort_order' => 4,
                 'is_active' => true,
             ],
             [
@@ -218,7 +217,7 @@ class ServiceItem extends Model
                     'Better alignment between landing pages and buyer search intent',
                     'Compounding organic visibility over time',
                 ],
-                'sort_order' => 4,
+                'sort_order' => 5,
                 'is_active' => true,
             ],
             [
@@ -240,7 +239,7 @@ class ServiceItem extends Model
                     'Reduced wasted spend through structured audience filtering',
                     'Clear visibility into campaign-level lead generation',
                 ],
-                'sort_order' => 5,
+                'sort_order' => 6,
                 'is_active' => true,
             ],
             [
@@ -262,7 +261,7 @@ class ServiceItem extends Model
                     'Protected domain and IP sender reputation',
                     'Cleaner subscriber lists and stronger campaign ROI',
                 ],
-                'sort_order' => 6,
+                'sort_order' => 2,
                 'is_active' => true,
             ],
         ];

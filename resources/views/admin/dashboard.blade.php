@@ -51,77 +51,57 @@
         </div>
     </div>
 
-    {{-- 6 Recommended Clickable Top-Level KPI Cards (PDF Page 2) --}}
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+    {{-- Top-Level KPI Cards --}}
+    <div class="grid gap-4 sm:grid-cols-3">
         <a href="{{ route('admin.analytics', ['range' => $range]) }}" class="rounded-2xl border border-surface-border bg-white p-5 shadow-2xs transition-all hover:border-brand-primary/40 hover:shadow-md">
             <p class="text-xs font-medium text-gray-500">Website visitors</p>
             <p class="mt-2 font-display text-2xl font-extrabold text-brand-navy">{{ number_format($kpis['visitors']) }}</p>
             <p class="mt-1 text-[11px] font-semibold text-gray-400">Page views tracked</p>
         </a>
 
-        <a href="{{ route('admin.leads.index') }}" class="rounded-2xl border border-surface-border bg-white p-5 shadow-2xs transition-all hover:border-brand-primary/40 hover:shadow-md">
-            <p class="text-xs font-medium text-gray-500">New leads</p>
-            <p class="mt-2 font-display text-2xl font-extrabold text-brand-primary">{{ number_format($kpis['new_leads']) }}</p>
-            <p class="mt-1 text-[11px] font-semibold text-gray-400">{{ $kpis['unread_inquiries'] }} unread inquiries</p>
-        </a>
-
         <a href="{{ route('admin.clients.index', ['status' => 'active']) }}" class="rounded-2xl border border-surface-border bg-white p-5 shadow-2xs transition-all hover:border-brand-primary/40 hover:shadow-md">
             <p class="text-xs font-medium text-gray-500">Active clients</p>
             <p class="mt-2 font-display text-2xl font-extrabold text-brand-navy">{{ number_format($kpis['active_clients']) }}</p>
-            <p class="mt-1 text-[11px] font-semibold text-emerald-700">Paying accounts</p>
+            <p class="mt-1 text-[11px] font-semibold text-emerald-700">Active accounts</p>
         </a>
 
-        @if (auth()->user()->role_id === null || auth()->user()->hasPermission('finance.manage'))
-            <a href="{{ route('admin.invoices.index') }}" class="rounded-2xl border border-surface-border bg-white p-5 shadow-2xs transition-all hover:border-brand-primary/40 hover:shadow-md">
-                <p class="text-xs font-medium text-gray-500">Revenue</p>
-                <p class="mt-2 font-display text-2xl font-extrabold text-emerald-700">${{ number_format($kpis['revenue']) }}</p>
-                <p class="mt-1 text-[11px] font-semibold text-gray-400">Collected payments</p>
-            </a>
-        @endif
-
-        <a href="{{ route('admin.analytics', ['range' => $range]) }}" class="rounded-2xl border border-surface-border bg-white p-5 shadow-2xs transition-all hover:border-brand-primary/40 hover:shadow-md">
-            <p class="text-xs font-medium text-gray-500">Conversion rate</p>
-            <p class="mt-2 font-display text-2xl font-extrabold text-brand-navy">{{ $kpis['conversion_rate'] }}%</p>
-            <p class="mt-1 text-[11px] font-semibold text-gray-400">Leads to clients</p>
-        </a>
-
-        <a href="{{ route('admin.tasks.index') }}" class="rounded-2xl border border-surface-border bg-white p-5 shadow-2xs transition-all hover:border-brand-primary/40 hover:shadow-md">
-            <p class="text-xs font-medium text-gray-500">Open tasks</p>
-            <p class="mt-2 font-display text-2xl font-extrabold text-brand-navy">{{ number_format($kpis['open_tasks']) }}</p>
-            <p class="mt-1 text-[11px] font-semibold text-gray-400">Needing action</p>
+        <a href="{{ route('admin.inquiries.index') }}" class="rounded-2xl border border-surface-border bg-white p-5 shadow-2xs transition-all hover:border-brand-primary/40 hover:shadow-md">
+            <p class="text-xs font-medium text-gray-500">Contact inquiries</p>
+            <p class="mt-2 font-display text-2xl font-extrabold text-brand-primary">{{ number_format($kpis['inquiries']) }}</p>
+            <p class="mt-1 text-[11px] font-semibold text-gray-400">{{ $kpis['unread_inquiries'] }} unread inquiries</p>
         </a>
     </div>
 
     {{-- Two Visual Charts Row --}}
     <div class="mt-6 grid gap-6 lg:grid-cols-12">
-        {{-- Traffic & Leads Trend (Balanced SVG Line Chart) --}}
+        {{-- Traffic & Inquiries Trend --}}
         <div class="rounded-2xl border border-surface-border bg-white p-6 shadow-2xs lg:col-span-7">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                    <h2 class="font-display text-base font-bold text-brand-navy">Traffic &amp; leads trend</h2>
+                    <h2 class="font-display text-base font-bold text-brand-navy">Traffic &amp; inquiries trend</h2>
                     <p class="text-xs text-gray-400">Last 4 weeks &middot; Units: count &middot; Source: database</p>
                 </div>
                 <div class="flex items-center gap-4 text-xs">
                     <span class="inline-flex items-center gap-1.5 font-medium text-brand-navy"><span class="h-2.5 w-2.5 rounded-full bg-brand-primary"></span>Visits</span>
-                    <span class="inline-flex items-center gap-1.5 font-medium text-gray-600"><span class="h-2.5 w-2.5 rounded-full bg-gray-400"></span>Leads</span>
+                    <span class="inline-flex items-center gap-1.5 font-medium text-gray-600"><span class="h-2.5 w-2.5 rounded-full bg-gray-400"></span>Inquiries</span>
                 </div>
             </div>
 
             @php
-                $maxVal = max(1, (int) $trendPoints->max('visits'), (int) $trendPoints->max('leads'));
+                $maxVal = max(1, (int) $trendPoints->max('visits'), (int) $trendPoints->max('inquiries'));
                 $coordsVisits = [];
-                $coordsLeads = [];
+                $coordsInquiries = [];
                 foreach ($trendPoints as $i => $pt) {
                     $x = 65 + ($i * 125);
                     $yVisit = 130 - (int) round(($pt['visits'] / $maxVal) * 100);
-                    $yLead = 130 - (int) round(($pt['leads'] / $maxVal) * 100);
+                    $yInquiry = 130 - (int) round(($pt['inquiries'] / $maxVal) * 100);
                     $coordsVisits[] = "{$x},{$yVisit}";
-                    $coordsLeads[] = "{$x},{$yLead}";
+                    $coordsInquiries[] = "{$x},{$yInquiry}";
                 }
             @endphp
 
             <div class="mt-4">
-                <svg viewBox="0 0 500 160" class="h-44 w-full" role="img" aria-label="4-week traffic and leads trend chart">
+                <svg viewBox="0 0 500 160" class="h-44 w-full" role="img" aria-label="4-week traffic and inquiries trend chart">
                     <line x1="30" y1="130" x2="470" y2="130" stroke="#E5E7EB" stroke-width="1" />
                     <line x1="30" y1="80" x2="470" y2="80" stroke="#F3F4F6" stroke-width="1" stroke-dasharray="4 4" />
                     <line x1="30" y1="30" x2="470" y2="30" stroke="#F3F4F6" stroke-width="1" stroke-dasharray="4 4" />
@@ -129,43 +109,43 @@
                     <text x="20" y="133" text-anchor="end" fill="#9CA3AF" font-size="10">0</text>
                     <text x="20" y="34" text-anchor="end" fill="#9CA3AF" font-size="10">{{ $maxVal }}</text>
 
-                    <polyline fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="{{ implode(' ', $coordsLeads) }}" />
-                    <polyline fill="none" stroke="#B91C1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="{{ implode(' ', $coordsVisits) }}" />
+                    <polyline fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="{{ implode(' ', $coordsInquiries) }}" />
+                    <polyline fill="none" stroke="#0099CC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="{{ implode(' ', $coordsVisits) }}" />
 
                     @foreach ($trendPoints as $i => $pt)
                         @php
                             $x = 65 + ($i * 125);
                             $yVisit = 130 - (int) round(($pt['visits'] / $maxVal) * 100);
-                            $yLead = 130 - (int) round(($pt['leads'] / $maxVal) * 100);
+                            $yInquiry = 130 - (int) round(($pt['inquiries'] / $maxVal) * 100);
                         @endphp
-                        <circle cx="{{ $x }}" cy="{{ $yVisit }}" r="4.5" fill="#B91C1C" stroke="#ffffff" stroke-width="1.5" />
-                        <circle cx="{{ $x }}" cy="{{ $yLead }}" r="3.5" fill="#6B7280" stroke="#ffffff" stroke-width="1.5" />
-                        <text x="{{ $x }}" y="150" text-anchor="middle" fill="#6B7280" font-size="11">{{ $pt['label'] }} ({{ $pt['visits'] }} / {{ $pt['leads'] }})</text>
+                        <circle cx="{{ $x }}" cy="{{ $yVisit }}" r="4.5" fill="#0099CC" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="{{ $x }}" cy="{{ $yInquiry }}" r="3.5" fill="#6B7280" stroke="#ffffff" stroke-width="1.5" />
+                        <text x="{{ $x }}" y="150" text-anchor="middle" fill="#6B7280" font-size="11">{{ $pt['label'] }} ({{ $pt['visits'] }} / {{ $pt['inquiries'] }})</text>
                     @endforeach
                 </svg>
             </div>
         </div>
 
-        {{-- Lead Sources Donut Chart --}}
+        {{-- Traffic Sources Donut Chart --}}
         <div class="rounded-2xl border border-surface-border bg-white p-6 shadow-2xs lg:col-span-5">
-            <h2 class="font-display text-base font-bold text-brand-navy">Lead sources</h2>
-            <p class="text-xs text-gray-400">{{ $rangeOptions[$range] ?? 'Last 30 days' }} &middot; Source: CRM leads</p>
+            <h2 class="font-display text-base font-bold text-brand-navy">Traffic sources</h2>
+            <p class="text-xs text-gray-400">{{ $rangeOptions[$range] ?? 'Last 30 days' }} &middot; Source: first-party tracker</p>
 
-            @if ($leadSources->isEmpty())
+            @if ($trafficSources->isEmpty())
                 <div class="mt-8 rounded-xl border border-dashed border-surface-border p-6 text-center text-xs text-gray-500">
-                    No lead source records in this period.
+                    No traffic source records in this period.
                 </div>
             @else
                 @php
-                    $colors = ['#B91C1C', '#111827', '#D97706', '#059669', '#6B7280'];
+                    $colors = ['#0099CC', '#F5C518', '#0F172A', '#059669', '#6B7280'];
                     $circumference = 2 * pi() * 44;
                     $offset = 0;
                 @endphp
                 <div class="mt-6 flex flex-col items-center justify-center gap-6 sm:flex-row">
-                    <svg viewBox="0 0 120 120" class="h-32 w-32 shrink-0 -rotate-90" role="img" aria-label="Lead sources breakdown">
-                        @foreach ($leadSources as $idx => $src)
+                    <svg viewBox="0 0 120 120" class="h-32 w-32 shrink-0 -rotate-90" role="img" aria-label="Traffic sources breakdown">
+                        @foreach ($trafficSources as $idx => $src)
                             @php
-                                $pct = $src->total / $leadSourcesTotal;
+                                $pct = $src->total / $trafficSourcesTotal;
                                 $dash = $pct * $circumference;
                                 $color = $colors[$idx % count($colors)];
                             @endphp
@@ -184,13 +164,13 @@
                     </svg>
 
                     <ul class="w-full max-w-xs space-y-2.5 text-xs">
-                        @foreach ($leadSources as $idx => $src)
+                        @foreach ($trafficSources as $idx => $src)
                             @php
-                                $pctLabel = round(($src->total / $leadSourcesTotal) * 100);
+                                $pctLabel = round(($src->total / $trafficSourcesTotal) * 100);
                                 $color = $colors[$idx % count($colors)];
                             @endphp
                             <li class="flex items-center justify-between gap-4">
-                                <span class="inline-flex items-center gap-2 font-medium text-brand-navy">
+                                <span class="inline-flex items-center gap-2 font-medium capitalize text-brand-navy">
                                     <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: {{ $color }}"></span>
                                     {{ $src->source_name }}
                                 </span>
@@ -244,65 +224,51 @@
             </div>
         </div>
 
-        {{-- 2. Leads & Website Inquiries --}}
+        {{-- 2. Recent Website Inquiries --}}
         <div class="rounded-2xl border border-surface-border bg-white p-6 shadow-2xs">
             <div class="flex items-center justify-between border-b border-surface-border pb-3">
-                <h2 class="font-display text-base font-bold text-brand-navy">Leads &amp; Website Inquiries</h2>
-                <div class="flex gap-3 text-xs font-semibold">
-                    <a href="{{ route('admin.leads.index') }}" class="text-gray-600 hover:text-brand-primary">Leads</a>
-                    <a href="{{ route('admin.inquiries.index') }}" class="text-brand-primary hover:underline">Inquiries</a>
-                </div>
+                <h2 class="font-display text-base font-bold text-brand-navy">Recent Website Inquiries</h2>
+                <a href="{{ route('admin.inquiries.index') }}" class="text-xs font-semibold text-brand-primary hover:underline">View all</a>
             </div>
             <div class="mt-4 divide-y divide-surface-border">
-                @foreach ($recentInquiries as $inquiry)
+                @forelse ($recentInquiries as $inquiry)
                     <a href="{{ route('admin.inquiries.show', $inquiry) }}" class="flex items-center justify-between gap-3 py-3 hover:bg-surface-light/60 sm:px-2">
                         <div class="min-w-0">
                             <p class="truncate text-sm font-semibold text-brand-navy">{{ $inquiry->name }}</p>
-                            <p class="text-xs text-gray-500">Web Inquiry &middot; {{ $inquiry->service_interest }}</p>
+                            <p class="text-xs text-gray-500">{{ $inquiry->service_interest }}</p>
                         </div>
                         <span class="shrink-0 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-brand-primary">{{ $inquiry->statusLabel() }}</span>
                     </a>
-                @endforeach
-                @foreach ($recentLeads as $lead)
-                    <a href="{{ route('admin.leads.edit', $lead) }}" class="flex items-center justify-between gap-3 py-3 hover:bg-surface-light/60 sm:px-2">
-                        <div class="min-w-0">
-                            <p class="truncate text-sm font-semibold text-brand-navy">{{ $lead->name }}</p>
-                            <p class="text-xs text-gray-500">Lead &middot; ${{ number_format($lead->estimated_value) }}</p>
-                        </div>
-                        <span class="shrink-0 rounded-full bg-surface-light px-2.5 py-1 text-xs font-semibold capitalize text-brand-navy">{{ str_replace('_', ' ', $lead->status) }}</span>
-                    </a>
-                @endforeach
+                @empty
+                    <p class="py-4 text-xs text-gray-500">No website inquiries yet.</p>
+                @endforelse
             </div>
         </div>
 
-        {{-- 3. Invoices & Campaigns --}}
+        {{-- 3. Client Reviews --}}
         <div class="rounded-2xl border border-surface-border bg-white p-6 shadow-2xs">
             <div class="flex items-center justify-between border-b border-surface-border pb-3">
-                <h2 class="font-display text-base font-bold text-brand-navy">Invoices &amp; Campaigns</h2>
-                <div class="flex gap-3 text-xs font-semibold">
-                    <a href="{{ route('admin.invoices.index') }}" class="text-gray-600 hover:text-brand-primary">Invoices</a>
-                    <a href="{{ route('admin.campaigns.index') }}" class="text-brand-primary hover:underline">Campaigns</a>
-                </div>
+                <h2 class="font-display text-base font-bold text-brand-navy">Recent Client Reviews</h2>
+                <a href="{{ route('admin.reviews.index') }}" class="text-xs font-semibold text-brand-primary hover:underline">Manage reviews</a>
             </div>
             <div class="mt-4 divide-y divide-surface-border">
-                @foreach ($recentInvoices as $invoice)
-                    <a href="{{ route('admin.invoices.show', $invoice) }}" class="flex items-center justify-between gap-3 py-3 hover:bg-surface-light/60 sm:px-2">
-                        <div>
-                            <p class="font-mono text-sm font-semibold text-brand-navy">{{ $invoice->invoice_number }}</p>
-                            <p class="text-xs text-gray-500">{{ $invoice->client?->company_name }}</p>
+                @forelse ($recentReviews as $review)
+                    <a href="{{ route('admin.reviews.edit', $review) }}" class="flex items-center justify-between gap-3 py-3 hover:bg-surface-light/60 sm:px-2">
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-semibold text-brand-navy">{{ $review->client_name }}</p>
+                            <p class="truncate text-xs text-gray-500">{{ $review->role_or_company ?: 'Verified Client' }} &middot; {{ $review->rating }}/5</p>
                         </div>
-                        <span class="font-mono text-xs font-bold text-brand-navy">{{ $invoice->currency }} {{ number_format($invoice->total_amount, 2) }} ({{ ucfirst($invoice->status) }})</span>
+                        <span @class([
+                            'shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold',
+                            'bg-emerald-50 text-emerald-700' => $review->is_published,
+                            'bg-amber-50 text-amber-700' => ! $review->is_published,
+                        ])>
+                            {{ $review->is_published ? 'Published' : 'Pending' }}
+                        </span>
                     </a>
-                @endforeach
-                @foreach ($recentCampaigns as $campaign)
-                    <a href="{{ route('admin.campaigns.index') }}" class="flex items-center justify-between gap-3 py-3 hover:bg-surface-light/60 sm:px-2">
-                        <div>
-                            <p class="text-sm font-semibold text-brand-navy">{{ $campaign->name }}</p>
-                            <p class="text-xs text-gray-500">{{ $campaign->platform }} &middot; {{ number_format($campaign->sent_count) }} sent</p>
-                        </div>
-                        <span class="font-mono text-xs font-semibold text-brand-primary">{{ $campaign->open_rate }}% open</span>
-                    </a>
-                @endforeach
+                @empty
+                    <p class="py-4 text-xs text-gray-500">No client reviews yet.</p>
+                @endforelse
             </div>
         </div>
 

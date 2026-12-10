@@ -29,11 +29,13 @@
                 </select>
             </div>
             <div>
-                <label for="manager_id" class="block text-sm font-semibold text-brand-navy">Project Manager</label>
-                <select id="manager_id" name="manager_id" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                <label for="team_member_id" class="block text-sm font-semibold text-brand-navy">Project Manager</label>
+                <select id="team_member_id" name="team_member_id" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
                     <option value="">Unassigned</option>
-                    @foreach ($managers as $manager)
-                        <option value="{{ $manager->id }}" @selected((string) old('manager_id', $project->manager_id) === (string) $manager->id)>{{ $manager->name }}</option>
+                    @foreach ($teamMembers as $member)
+                        <option value="{{ $member->id }}" @selected((string) old('team_member_id', $project->team_member_id) === (string) $member->id)>
+                            {{ $member->name }} ({{ $member->designation }})
+                        </option>
                     @endforeach
                 </select>
             </div>

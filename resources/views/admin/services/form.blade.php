@@ -81,16 +81,17 @@
             </div>
         </div>
 
-        <div class="grid gap-5 sm:grid-cols-3">
+        <div class="grid gap-5 sm:grid-cols-2">
             <div>
-                <label for="image" class="block text-sm font-semibold text-brand-navy">Upload Image (optional)</label>
-                <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="mt-2 block w-full text-xs text-gray-600">
+                <label for="image" class="block text-sm font-semibold text-brand-navy">Upload Image (PNG, JPG, JPEG, WebP)</label>
+                <input
+                    id="image"
+                    name="image"
+                    type="file"
+                    accept="image/*,.png,.jpg,.jpeg,.webp"
+                    class="mt-2 block w-full cursor-pointer rounded-xl border border-surface-border bg-white p-2 text-xs text-gray-600 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand-navy file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-primary"
+                >
                 @error('image') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
-            </div>
-
-            <div>
-                <label for="image_path" class="block text-sm font-semibold text-brand-navy">Or Existing Image Path</label>
-                <input id="image_path" name="image_path" type="text" value="{{ old('image_path', $service->image_path) }}" placeholder="images/services-strategy.jpg" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
             </div>
 
             <div>

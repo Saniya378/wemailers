@@ -42,7 +42,11 @@
                     'lg:col-span-3' => $index >= 3,
                     'sm:col-span-2 lg:col-span-3' => $loop->last,
                 ])>
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary" aria-hidden="true">
+                    <span @class([
+                        'inline-flex h-9 w-9 items-center justify-center rounded-xl',
+                        'bg-amber-400/15 text-amber-600' => $index % 2 === 1,
+                        'bg-brand-primary/10 text-brand-primary' => $index % 2 === 0,
+                    ]) aria-hidden="true">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>

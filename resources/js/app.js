@@ -123,4 +123,42 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // Interactive star rating picker on public review forms
+    document.querySelectorAll('[data-star-rating]').forEach((container) => {
+        const inputs = Array.from(container.querySelectorAll('input[type="radio"][name="rating"]'));
+        const labels = Array.from(container.querySelectorAll('[data-star-label]'));
+        const output = container.querySelector('[data-star-value]');
+
+        const renderStars = (activeValue) => {
+            labels.forEach((label) => {
+                const value = Number(label.getAttribute('data-star-label'));
+                const svg = label.querySelector('svg');
+                if (!svg) return;
+                const isActive = value <= activeValue;
+                svg.classList.toggle('text-amber-400', isActive);
+                svg.classList.toggle('text-gray-300', !isActive);
+            });
+            if (output) {
+                output.textContent = `${activeValue} / 5`;
+            }
+        };
+
+        const currentChecked = () => {
+            const checked = inputs.find((input) => input.checked);
+            return checked ? Number(checked.value) : 5;
+        };
+
+        renderStars(currentChecked());
+
+        inputs.forEach((input) => {
+            input.addEventListener('change', () => renderStars(Number(input.value)));
+        });
+
+        labels.forEach((label) => {
+            const value = Number(label.getAttribute('data-star-label'));
+            label.addEventListener('mouseenter', () => renderStars(value));
+            label.addEventListener('mouseleave', () => renderStars(currentChecked()));
+        });
+    });
 });

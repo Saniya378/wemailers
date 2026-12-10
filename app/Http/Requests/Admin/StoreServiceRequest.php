@@ -34,7 +34,7 @@ class StoreServiceRequest extends FormRequest
             'tag' => ['required', 'string', 'max:80'],
             'short_description' => ['required', 'string', 'max:280'],
             'description' => ['required', 'string', 'max:2000'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif,bmp,svg', 'max:4096'],
             'image_path' => ['nullable', 'string', 'max:255'],
             'image_alt' => ['nullable', 'string', 'max:255'],
             'includes_text' => ['required', 'string', 'max:3000'],

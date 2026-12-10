@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Storage;
 
 class TeamMember extends Model
 {
@@ -21,6 +20,9 @@ class TeamMember extends Model
         'photo_path',
         'monogram',
         'linkedin_url',
+        'figma_url',
+        'upwork_url',
+        'fiverr_url',
         'sort_order',
         'is_active',
     ];
@@ -67,11 +69,11 @@ class TeamMember extends Model
             return $this->photo_path;
         }
 
-        if (str_starts_with($this->photo_path, 'images/')) {
+        if (str_starts_with($this->photo_path, 'images/') || str_starts_with($this->photo_path, 'storage/')) {
             return asset($this->photo_path);
         }
 
-        return Storage::disk('public')->url($this->photo_path);
+        return asset('storage/'.ltrim($this->photo_path, '/'));
     }
 
     /**
@@ -91,6 +93,9 @@ class TeamMember extends Model
                     'photo' => $member->resolvedPhotoUrl(),
                     'monogram' => $member->monogram,
                     'linkedin_url' => $member->linkedin_url,
+                    'figma_url' => $member->figma_url,
+                    'upwork_url' => $member->upwork_url,
+                    'fiverr_url' => $member->fiverr_url,
                 ]);
             }
         }
@@ -101,6 +106,9 @@ class TeamMember extends Model
             'photo' => $member['photo_path'] ? asset($member['photo_path']) : null,
             'monogram' => $member['monogram'],
             'linkedin_url' => $member['linkedin_url'],
+            'figma_url' => $member['figma_url'] ?? null,
+            'upwork_url' => $member['upwork_url'] ?? null,
+            'fiverr_url' => $member['fiverr_url'] ?? null,
         ]);
     }
 
@@ -118,6 +126,7 @@ class TeamMember extends Model
                 'photo_path' => 'images/team-babar.jpg',
                 'monogram' => 'BF',
                 'linkedin_url' => null,
+                'figma_url' => null,
                 'sort_order' => 1,
                 'is_active' => true,
             ],
@@ -127,6 +136,7 @@ class TeamMember extends Model
                 'photo_path' => 'images/team-marifat.jpg',
                 'monogram' => 'MK',
                 'linkedin_url' => null,
+                'figma_url' => null,
                 'sort_order' => 2,
                 'is_active' => true,
             ],
@@ -136,6 +146,7 @@ class TeamMember extends Model
                 'photo_path' => 'images/team-muzaffar.jpg',
                 'monogram' => 'MF',
                 'linkedin_url' => null,
+                'figma_url' => null,
                 'sort_order' => 3,
                 'is_active' => true,
             ],

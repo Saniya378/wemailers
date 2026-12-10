@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Client extends Model
 {
@@ -18,6 +19,7 @@ class Client extends Model
         'status',
         'account_manager_id',
         'notes',
+        'review_token',
         'is_demo',
     ];
 
@@ -41,5 +43,24 @@ class Client extends Model
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ClientReview::class);
+    }
+
+    public function ensureReviewToken(): string
+    {
+        if (! $this->review_token) {
+            $this->forceFill(['review_token' => Str::random(48)])->save();
+        }
+
+        return $this->review_token;
+    }
+
+    public function reviewInviteUrl(): string
+    {
+        return route('reviews.invite', ['token' => $this->ensureReviewToken()]);
     }
 }

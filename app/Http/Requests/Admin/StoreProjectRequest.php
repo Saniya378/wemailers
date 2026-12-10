@@ -21,6 +21,7 @@ class StoreProjectRequest extends FormRequest
         return [
             'client_id' => ['required', 'exists:clients,id'],
             'manager_id' => ['nullable', 'exists:users,id'],
+            'team_member_id' => ['nullable', 'exists:team_members,id'],
             'title' => ['required', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:4000'],
             'status' => ['required', 'string', Rule::in(['pending', 'in_progress', 'review', 'revision', 'completed', 'on_hold'])],

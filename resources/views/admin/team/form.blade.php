@@ -44,7 +44,8 @@
 
             <div>
                 <label for="sort_order" class="block text-sm font-semibold text-brand-navy">Sort Order *</label>
-                <input id="sort_order" name="sort_order" type="number" min="0" value="{{ old('sort_order', $member->sort_order ?? 0) }}" required class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                <input id="sort_order" name="sort_order" type="number" min="0" value="{{ old('sort_order', $member->sort_order ?? 1) }}" required class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                @error('sort_order') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex items-end pb-2.5">
@@ -55,23 +56,47 @@
             </div>
         </div>
 
-        <div>
-            <label for="linkedin_url" class="block text-sm font-semibold text-brand-navy">LinkedIn URL (optional)</label>
-            <input id="linkedin_url" name="linkedin_url" type="url" value="{{ old('linkedin_url', $member->linkedin_url) }}" placeholder="https://linkedin.com/in/..." class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
-            @error('linkedin_url') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
-        </div>
-
         <div class="grid gap-5 sm:grid-cols-2">
             <div>
-                <label for="photo" class="block text-sm font-semibold text-brand-navy">Upload Portrait (optional)</label>
-                <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="mt-2 block w-full text-xs text-gray-600">
-                @error('photo') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                <label for="linkedin_url" class="block text-sm font-semibold text-brand-navy">LinkedIn URL (optional)</label>
+                <input id="linkedin_url" name="linkedin_url" type="url" value="{{ old('linkedin_url', $member->linkedin_url) }}" placeholder="https://linkedin.com/in/..." class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                @error('linkedin_url') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label for="photo_path" class="block text-sm font-semibold text-brand-navy">Or Existing Image Path</label>
-                <input id="photo_path" name="photo_path" type="text" value="{{ old('photo_path', $member->photo_path) }}" placeholder="images/team-babar.jpg" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                <label for="figma_url" class="block text-sm font-semibold text-brand-navy">Figma URL (optional)</label>
+                <input id="figma_url" name="figma_url" type="url" value="{{ old('figma_url', $member->figma_url) }}" placeholder="https://figma.com/@..." class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                @error('figma_url') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
             </div>
+
+            <div>
+                <label for="upwork_url" class="block text-sm font-semibold text-brand-navy">Upwork URL (optional)</label>
+                <input id="upwork_url" name="upwork_url" type="url" value="{{ old('upwork_url', $member->upwork_url) }}" placeholder="https://www.upwork.com/freelancers/..." class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                @error('upwork_url') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+            </div>
+
+            <div>
+                <label for="fiverr_url" class="block text-sm font-semibold text-brand-navy">Fiverr URL (optional)</label>
+                <input id="fiverr_url" name="fiverr_url" type="url" value="{{ old('fiverr_url', $member->fiverr_url) }}" placeholder="https://www.fiverr.com/..." class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                @error('fiverr_url') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+            </div>
+        </div>
+
+        <div>
+            <label for="photo" class="block text-sm font-semibold text-brand-navy">Upload Portrait (PNG, JPG, JPEG, WebP)</label>
+            <div class="mt-2 flex flex-wrap items-center gap-4">
+                @if ($isEdit && $member->resolvedPhotoUrl())
+                    <img src="{{ $member->resolvedPhotoUrl() }}" alt="{{ $member->name }}" class="h-14 w-14 shrink-0 rounded-xl object-cover object-top ring-1 ring-black/10">
+                @endif
+                <input
+                    id="photo"
+                    name="photo"
+                    type="file"
+                    accept="image/*,.png,.jpg,.jpeg,.webp"
+                    class="block w-full max-w-md cursor-pointer rounded-xl border border-surface-border bg-white p-2 text-xs text-gray-600 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand-navy file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-primary"
+                >
+            </div>
+            @error('photo') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
         </div>
 
         <div class="pt-2">

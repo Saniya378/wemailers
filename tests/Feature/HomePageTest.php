@@ -24,13 +24,13 @@ class HomePageTest extends TestCase
         $response->assertSee('Babar Faqir');
         $response->assertSee('Marifat Karim');
         $response->assertSee('Muzaffar Faqir');
-        $response->assertSee('images/wemailers-logo.png');
+        $response->assertSee('images/wemailers-logo-official.jpg');
         $response->assertSee('images/hero-agency.jpg');
         $response->assertSee('images/about-collaboration.jpg');
         $response->assertSee('href="'.route('team').'"', false);
         $response->assertSee('id="team"', false);
         $response->assertDontSee('Case Studies');
-        $response->assertDontSee('Portfolio');
+        $response->assertSee('href="'.route('portfolio').'"', false);
         $response->assertDontSee('Testimonials');
     }
 }

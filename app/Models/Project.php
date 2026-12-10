@@ -11,6 +11,7 @@ class Project extends Model
     protected $fillable = [
         'client_id',
         'manager_id',
+        'team_member_id',
         'title',
         'description',
         'status',
@@ -41,6 +42,16 @@ class Project extends Model
     public function manager(): BelongsTo
     {
         return $this->belongsTo(User::class, 'manager_id');
+    }
+
+    public function teamMember(): BelongsTo
+    {
+        return $this->belongsTo(TeamMember::class);
+    }
+
+    public function managerDisplayName(): string
+    {
+        return $this->teamMember?->name ?? $this->manager?->name ?? 'Unassigned';
     }
 
     public function tasks(): HasMany

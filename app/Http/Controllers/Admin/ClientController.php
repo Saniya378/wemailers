@@ -87,6 +87,18 @@ class ClientController extends Controller
             ->with('admin_success', 'Client updated successfully.');
     }
 
+    public function generateReviewLink(Client $client): RedirectResponse
+    {
+        $url = $client->reviewInviteUrl();
+
+        AuditLog::record('client.review_link_generated', $client, ['company' => $client->company_name]);
+
+        return redirect()
+            ->route('admin.clients.show', $client)
+            ->with('admin_success', 'Private review link generated for '.$client->company_name.'.')
+            ->with('review_invite_url', $url);
+    }
+
     public function destroy(Client $client): RedirectResponse
     {
         AuditLog::record('client.deleted', $client, ['company' => $client->company_name]);

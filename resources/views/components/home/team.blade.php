@@ -72,18 +72,64 @@
                             </p>
                         </div>
 
-                        @if (! empty($member['linkedin_url']))
-                            <a
-                                href="{{ $member['linkedin_url'] }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="{{ $member['name'] }} on LinkedIn"
-                                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-surface-border text-brand-navy transition-colors hover:border-brand-primary hover:text-brand-primary"
-                            >
-                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                                </svg>
-                            </a>
+                        @if (! empty($member['linkedin_url']) || ! empty($member['figma_url']) || ! empty($member['upwork_url']) || ! empty($member['fiverr_url']))
+                            <div class="flex shrink-0 flex-wrap items-center gap-1.5">
+                                @if (! empty($member['linkedin_url']))
+                                    <a
+                                        href="{{ $member['linkedin_url'] }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="LinkedIn"
+                                        aria-label="{{ $member['name'] }} on LinkedIn"
+                                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-surface-border text-brand-navy transition-colors hover:border-brand-primary hover:text-brand-primary"
+                                    >
+                                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                        </svg>
+                                    </a>
+                                @endif
+
+                                @if (! empty($member['figma_url']))
+                                    <a
+                                        href="{{ $member['figma_url'] }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="Figma"
+                                        aria-label="{{ $member['name'] }} on Figma"
+                                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-surface-border text-brand-navy transition-colors hover:border-brand-primary hover:text-brand-primary"
+                                    >
+                                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.5H9.25a3.25 3.25 0 000 6.5H12m0-6.5v6.5m0-6.5h2.75a3.25 3.25 0 010 6.5H12m0 0H9.25a3.25 3.25 0 000 6.5H12m0-6.5v6.5m0-6.5a3.25 3.25 0 110 6.5m0 0H9.25a3.25 3.25 0 103.25 3.25V15.5z" />
+                                        </svg>
+                                    </a>
+                                @endif
+
+                                @if (! empty($member['upwork_url']))
+                                    <a
+                                        href="{{ $member['upwork_url'] }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="Upwork"
+                                        aria-label="{{ $member['name'] }} on Upwork"
+                                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-surface-border text-[11px] font-extrabold text-brand-navy transition-colors hover:border-brand-primary hover:text-brand-primary"
+                                    >
+                                        Up
+                                    </a>
+                                @endif
+
+                                @if (! empty($member['fiverr_url']))
+                                    <a
+                                        href="{{ $member['fiverr_url'] }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="Fiverr"
+                                        aria-label="{{ $member['name'] }} on Fiverr"
+                                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-surface-border text-[11px] font-extrabold text-brand-navy transition-colors hover:border-brand-primary hover:text-brand-primary"
+                                    >
+                                        fi
+                                    </a>
+                                @endif
+                            </div>
                         @endif
                     </div>
                 </article>

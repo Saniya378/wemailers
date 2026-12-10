@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
 @section('title', 'Settings — WeMailers Admin')
-@section('heading', 'Settings & Integrations')
+@section('heading', 'Settings')
 
 @section('content')
-    <div class="grid gap-6 lg:grid-cols-12">
-        <form method="POST" action="{{ route('admin.settings.update') }}" class="space-y-5 rounded-2xl border border-surface-border bg-white p-6 shadow-2xs sm:p-8 lg:col-span-7">
+    <div class="max-w-2xl">
+        <form method="POST" action="{{ route('admin.settings.update') }}" class="space-y-5 rounded-2xl border border-surface-border bg-white p-6 shadow-2xs sm:p-8">
             @csrf
 
             <h2 class="font-display text-base font-bold text-brand-navy">Analytics &amp; General Settings</h2>
@@ -30,29 +30,20 @@
                 </select>
             </div>
 
+            <div class="grid gap-5 border-t border-surface-border pt-5 sm:grid-cols-2">
+                <div>
+                    <label for="linkedin_url" class="block text-sm font-semibold text-brand-navy">Company LinkedIn URL</label>
+                    <input id="linkedin_url" name="linkedin_url" type="url" value="{{ old('linkedin_url', $linkedinUrl) }}" placeholder="https://www.linkedin.com/company/wemailer-pvt-limited/" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                </div>
+                <div>
+                    <label for="facebook_url" class="block text-sm font-semibold text-brand-navy">Company Facebook URL</label>
+                    <input id="facebook_url" name="facebook_url" type="url" value="{{ old('facebook_url', $facebookUrl) }}" placeholder="https://www.facebook.com/wemailers" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                </div>
+            </div>
+
             <button type="submit" class="rounded-full bg-brand-primary px-7 py-2.5 text-sm font-semibold text-white hover:bg-brand-primary-hover">
                 Save Settings
             </button>
         </form>
-
-        <div class="rounded-2xl border border-surface-border bg-white p-6 shadow-2xs lg:col-span-5">
-            <h2 class="font-display text-base font-bold text-brand-navy">ESP &amp; CRM Integrations</h2>
-            <p class="mt-1 text-xs text-gray-500">Credentials are stored securely via environment configuration; never exposed to the browser.</p>
-
-            <ul class="mt-5 divide-y divide-surface-border">
-                @foreach ($integrations as $item)
-                    <li class="flex items-center justify-between py-3 text-sm">
-                        <span class="font-medium text-brand-navy">{{ $item['label'] }}</span>
-                        <span @class([
-                            'rounded-full px-2.5 py-1 text-xs font-semibold',
-                            'bg-emerald-50 text-emerald-700' => $item['connected'],
-                            'bg-gray-100 text-gray-500' => ! $item['connected'],
-                        ])>
-                            {{ $item['connected'] ? 'Connected' : 'Not Connected' }}
-                        </span>
-                    </li>
-                @endforeach
-            </ul>
-        </div>
     </div>
 @endsection

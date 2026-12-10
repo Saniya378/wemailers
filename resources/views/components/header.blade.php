@@ -2,8 +2,10 @@
     $navLinks = [
         ['label' => 'Home', 'href' => route('home'), 'active' => request()->routeIs('home')],
         ['label' => 'Services', 'href' => route('services'), 'active' => request()->routeIs('services')],
+        ['label' => 'Portfolio', 'href' => route('portfolio'), 'active' => request()->routeIs('portfolio')],
         ['label' => 'About', 'href' => route('about'), 'active' => request()->routeIs('about')],
         ['label' => 'Our Team', 'href' => route('team'), 'active' => request()->routeIs('team')],
+        ['label' => 'Reviews', 'href' => route('reviews'), 'active' => request()->routeIs('reviews')],
         ['label' => 'Contact', 'href' => route('contact'), 'active' => request()->routeIs('contact')],
     ];
 @endphp

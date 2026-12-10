@@ -15,11 +15,11 @@
     <meta property="og:title" content="@yield('title', 'WeMailers Pvt. Ltd. — Digital Marketing Agency')">
     <meta property="og:description" content="@yield('meta_description', 'WeMailers Pvt. Ltd. is a corporate digital marketing agency serving international businesses.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/wemailers-logo.png') }}">
+    <meta property="og:image" content="{{ asset('images/wemailers-logo-official.jpg') }}">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    <link rel="alternate icon" type="image/png" href="{{ asset('images/wemailers-logo.png') }}">
+    <link rel="alternate icon" type="image/jpeg" href="{{ asset('images/wemailers-logo-official.jpg') }}">
 
     {{-- Organization Structured Data --}}
     <script type="application/ld+json">
@@ -28,7 +28,7 @@
             '@type' => 'Organization',
             'name' => 'WeMailers Pvt. Ltd.',
             'url' => 'https://wemailers.com',
-            'logo' => asset('images/wemailers-logo.png'),
+            'logo' => asset('images/wemailers-logo-official.jpg'),
         ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
     </script>
 

@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\StoreProjectRequest;
 use App\Models\AuditLog;
 use App\Models\Client;
 use App\Models\Project;
+use App\Models\TeamMember;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -21,7 +22,7 @@ class ProjectController extends Controller
         $viewMode = $request->query('view') === 'kanban' ? 'kanban' : 'table';
 
         $projectsQuery = Project::query()
-            ->with(['client', 'manager'])
+            ->with(['client', 'manager', 'teamMember'])
             ->withCount('tasks')
             ->when($status !== '', fn ($q) => $q->where('status', $status))
             ->when($search !== '', function ($q) use ($search): void {
@@ -58,7 +59,7 @@ class ProjectController extends Controller
         return view('admin.projects.form', [
             'project' => new Project(['status' => 'pending', 'priority' => 'medium', 'progress' => 0, 'budget' => 0]),
             'clients' => Client::query()->orderBy('company_name')->get(),
-            'managers' => User::query()->where('is_active', true)->orderBy('name')->get(),
+            'teamMembers' => TeamMember::query()->ordered()->get(),
             'isEdit' => false,
         ]);
     }
@@ -75,7 +76,7 @@ class ProjectController extends Controller
 
     public function show(Project $project): View
     {
-        $project->load(['client', 'manager', 'tasks.assignee']);
+        $project->load(['client', 'manager', 'teamMember', 'tasks.assignee']);
 
         return view('admin.projects.show', [
             'project' => $project,
@@ -88,7 +89,7 @@ class ProjectController extends Controller
         return view('admin.projects.form', [
             'project' => $project,
             'clients' => Client::query()->orderBy('company_name')->get(),
-            'managers' => User::query()->where('is_active', true)->orderBy('name')->get(),
+            'teamMembers' => TeamMember::query()->ordered()->get(),
             'isEdit' => true,
         ]);
     }

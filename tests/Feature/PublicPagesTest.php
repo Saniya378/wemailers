@@ -79,9 +79,25 @@ class PublicPagesTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('href="'.route('home').'"', false);
         $response->assertSee('href="'.route('services').'"', false);
+        $response->assertSee('href="'.route('portfolio').'"', false);
         $response->assertSee('href="'.route('about').'"', false);
         $response->assertSee('href="'.route('team').'"', false);
+        $response->assertSee('href="'.route('reviews').'"', false);
         $response->assertSee('href="'.route('contact').'"', false);
+    }
+
+    public function test_reviews_page_renders_successfully(): void
+    {
+        $this->get(route('reviews'))
+            ->assertStatus(200)
+            ->assertSee('What Our Clients Say');
+    }
+
+    public function test_portfolio_page_renders_successfully(): void
+    {
+        $this->get(route('portfolio'))
+            ->assertStatus(200)
+            ->assertSee('Selected Client Portfolio');
     }
 
     public function test_contact_form_rejects_invalid_submission(): void

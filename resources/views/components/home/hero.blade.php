@@ -11,8 +11,8 @@
 
 <section class="relative overflow-hidden border-b border-surface-border bg-gradient-to-b from-surface-light via-white to-white pb-12 pt-14 sm:pb-16 sm:pt-18 lg:pb-20 lg:pt-20">
     <div class="bg-grid-slate pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,white,transparent_75%)]" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-primary/10 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-brand-teal/10 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-primary/12 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl" aria-hidden="true"></div>
 
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -25,7 +25,7 @@
 
                 <h1 class="mt-5 font-display text-4xl font-extrabold tracking-[-0.03em] text-brand-navy sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]">
                     Marketing that connects.
-                    <span class="text-brand-gradient">Automation that grows.</span>
+                    <span class="text-brand-gradient">Automation</span> <span class="text-amber-500">that grows.</span>
                 </h1>
 
                 <p class="mt-4 max-w-lg text-base leading-[1.7] text-slate-600 sm:text-lg">

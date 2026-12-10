@@ -22,8 +22,10 @@ class TeamMemberController extends Controller
 
     public function create(): View
     {
+        $nextOrder = ((int) (TeamMember::query()->max('sort_order') ?? 0)) + 1;
+
         return view('admin.team.form', [
-            'member' => new TeamMember(['is_active' => true, 'sort_order' => 0]),
+            'member' => new TeamMember(['is_active' => true, 'sort_order' => $nextOrder]),
             'isEdit' => false,
         ]);
     }
@@ -89,6 +91,9 @@ class TeamMemberController extends Controller
             'designation' => $validated['designation'],
             'monogram' => strtoupper($validated['monogram']),
             'linkedin_url' => $validated['linkedin_url'] ?? null,
+            'figma_url' => $validated['figma_url'] ?? null,
+            'upwork_url' => $validated['upwork_url'] ?? null,
+            'fiverr_url' => $validated['fiverr_url'] ?? null,
             'photo_path' => $photoPath ?: null,
             'sort_order' => (int) $validated['sort_order'],
             'is_active' => $request->boolean('is_active'),
