@@ -7,7 +7,6 @@ use App\Http\Requests\Admin\StoreClientRequest;
 use App\Models\AuditLog;
 use App\Models\Client;
 use App\Models\TeamMember;
-use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
