@@ -23,7 +23,7 @@
     ];
 @endphp
 
-<section id="why-choose-us" class="scroll-mt-20 border-t border-surface-border bg-white py-16 sm:py-20">
+<section id="why-choose-us" class="scroll-mt-20 border-t border-surface-border bg-white py-10 sm:py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="reveal max-w-2xl">
             <span class="inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-brand-primary/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary">
@@ -34,7 +34,7 @@
             </h2>
         </div>
 
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
             @foreach ($reasons as $index => $reason)
                 <div @class([
                     'reveal rounded-2xl border border-surface-border bg-surface-light/60 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/35 hover:bg-white hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0',

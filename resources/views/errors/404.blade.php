@@ -4,7 +4,7 @@
 @section('meta_description', 'The requested page could not be found on WeMailers Pvt. Ltd.')
 
 @section('content')
-    <section class="bg-surface-light py-20 sm:py-28">
+    <section class="bg-surface-light py-14 sm:py-20">
         <div class="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
             <span class="inline-flex items-center rounded-full border border-brand-primary/20 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-primary">
                 404 &bull; Page Not Found

@@ -505,7 +505,7 @@ class AdminPanelTest extends TestCase
                 'title' => 'SaaS Welcome Flow Redesign',
                 'category' => 'Email Marketing',
                 'platform' => 'Fiverr',
-                'client_name' => 'Northstar SaaS',
+                'business_name' => 'Northstar SaaS',
                 'team_member_id' => $member->id,
                 'summary' => 'Rebuilt onboarding sequences and SPF/DKIM authentication.',
                 'sort_order' => 1,
@@ -525,7 +525,7 @@ class AdminPanelTest extends TestCase
 
         $this->get(route('portfolio'))
             ->assertStatus(200)
-            ->assertSee('Fiverr Projects')
+            ->assertSee('Completed Projects')
             ->assertSee('SaaS Welcome Flow Redesign')
             ->assertSee('Northstar SaaS')
             ->assertSee('Muzaffar Faqir')

@@ -11,7 +11,7 @@
     >
         <a
             href="#submit-review"
-            class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-navy motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-black motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
             <span>Leave a Review</span>
             <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
@@ -20,7 +20,7 @@
         </a>
         <a
             href="{{ route('contact') }}"
-            class="group inline-flex items-center justify-center gap-2 rounded-full border border-surface-border bg-white px-6 py-3 text-sm font-semibold text-brand-navy shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary hover:bg-brand-primary hover:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            class="group inline-flex items-center justify-center gap-2 rounded-full border border-surface-border bg-white px-6 py-3 text-sm font-semibold text-brand-navy shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-black hover:bg-black hover:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
             <span>Work With Us</span>
             <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
@@ -29,7 +29,7 @@
         </a>
     </x-page-hero>
 
-    <section class="bg-surface-light py-16 sm:py-20">
+    <section class="bg-surface-light py-10 sm:py-12">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             @if ($reviews->isEmpty())
                 <div class="mx-auto max-w-xl rounded-2xl border border-surface-border bg-white p-10 text-center shadow-2xs">
@@ -39,7 +39,7 @@
                     </p>
                 </div>
             @else
-                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="auto-grid-lg">
                     @foreach ($reviews as $review)
                         <article class="flex flex-col justify-between rounded-2xl border border-surface-border bg-white p-6 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                             <div>
@@ -69,7 +69,7 @@
         </div>
     </section>
 
-    <section id="submit-review" class="border-t border-surface-border bg-white py-16 sm:py-20">
+    <section id="submit-review" class="border-t border-surface-border bg-white py-10 sm:py-12">
         <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <div class="text-center">
                 <span class="inline-flex items-center rounded-full border border-brand-primary/20 bg-brand-primary-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-primary">

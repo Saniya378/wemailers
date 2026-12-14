@@ -16,13 +16,25 @@ class PortfolioItem extends Model
         'Other',
     ];
 
+    public const CASE_STUDY_CATEGORIES = [
+        'Email Automation',
+        'Email Marketing',
+        'Email Deliverability',
+        'Marketing Automation',
+        'Social Media Marketing',
+        'SEO & Content',
+        'Paid Advertising',
+    ];
+
     protected $fillable = [
         'title',
         'category',
         'platform',
-        'client_name',
+        'business_name',
         'team_member_id',
         'summary',
+        'case_study_tools',
+        'case_study_blocks',
         'image_path',
         'project_url',
         'sort_order',
@@ -34,6 +46,7 @@ class PortfolioItem extends Model
         return [
             'sort_order' => 'integer',
             'is_published' => 'boolean',
+            'case_study_blocks' => 'array',
         ];
     }
 

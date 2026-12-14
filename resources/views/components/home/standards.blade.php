@@ -24,9 +24,9 @@
     ];
 @endphp
 
-<section class="border-t border-surface-border bg-surface-light py-16 sm:py-20">
+<section class="border-t border-surface-border bg-surface-light py-10 sm:py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {{-- Left: Visual + Who We Serve --}}
             <div class="reveal lg:col-span-6">
                 <div class="rounded-2xl border border-surface-border bg-white p-2.5 shadow-sm">

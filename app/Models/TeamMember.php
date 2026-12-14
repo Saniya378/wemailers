@@ -17,6 +17,10 @@ class TeamMember extends Model
     protected $fillable = [
         'name',
         'designation',
+        'profile_title',
+        'profile_description',
+        'intro_video_url',
+        'review_ids',
         'photo_path',
         'monogram',
         'linkedin_url',
@@ -37,6 +41,7 @@ class TeamMember extends Model
         return [
             'is_active' => 'boolean',
             'sort_order' => 'integer',
+            'review_ids' => 'array',
         ];
     }
 
@@ -77,6 +82,51 @@ class TeamMember extends Model
     }
 
     /**
+     * Resolve the public URL for an intro video (external URL or stored file).
+     */
+    public function resolvedIntroVideoUrl(): ?string
+    {
+        if (empty($this->intro_video_url)) {
+            return null;
+        }
+
+        if (str_starts_with($this->intro_video_url, 'http://') || str_starts_with($this->intro_video_url, 'https://')) {
+            return $this->intro_video_url;
+        }
+
+        if (str_starts_with($this->intro_video_url, 'storage/') || str_starts_with($this->intro_video_url, 'videos/')) {
+            return asset($this->intro_video_url);
+        }
+
+        return asset('storage/'.ltrim($this->intro_video_url, '/'));
+    }
+
+    /**
+     * Convert YouTube/Vimeo/Loom URLs into an embeddable iframe URL when applicable.
+     */
+    public function introVideoEmbedUrl(): ?string
+    {
+        $url = $this->resolvedIntroVideoUrl();
+        if (! $url) {
+            return null;
+        }
+
+        if (preg_match('~(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/embed/)([A-Za-z0-9_-]{6,})~', $url, $m)) {
+            return 'https://www.youtube.com/embed/'.$m[1];
+        }
+
+        if (preg_match('~vimeo\.com/(?:video/)?(\d+)~', $url, $m)) {
+            return 'https://player.vimeo.com/video/'.$m[1];
+        }
+
+        if (preg_match('~loom\.com/(?:share|embed)/([A-Za-z0-9]+)~', $url, $m)) {
+            return 'https://www.loom.com/embed/'.$m[1];
+        }
+
+        return null;
+    }
+
+    /**
      * Return active team members for public pages, falling back to verified defaults if unseeded.
      *
      * @return Collection<int, array<string, mixed>>
@@ -88,8 +138,14 @@ class TeamMember extends Model
 
             if ($records->isNotEmpty()) {
                 return $records->map(fn (self $member): array => [
+                    'id' => $member->id,
                     'name' => $member->name,
                     'designation' => $member->designation,
+                    'profile_title' => $member->profile_title ?: $member->designation,
+                    'profile_description' => $member->profile_description ?: ($member->designation.' at WeMailers Pvt. Ltd., helping businesses grow through measurable email marketing, automation, and digital acquisition.'),
+                    'intro_video_url' => $member->resolvedIntroVideoUrl(),
+                    'intro_video_embed' => $member->introVideoEmbedUrl(),
+                    'review_ids' => $member->review_ids ?? [],
                     'photo' => $member->resolvedPhotoUrl(),
                     'monogram' => $member->monogram,
                     'linkedin_url' => $member->linkedin_url,
@@ -100,9 +156,15 @@ class TeamMember extends Model
             }
         }
 
-        return collect(self::defaultMembers())->map(fn (array $member): array => [
+        return collect(self::defaultMembers())->map(fn (array $member, int $index): array => [
+            'id' => $index + 1,
             'name' => $member['name'],
             'designation' => $member['designation'],
+            'profile_title' => $member['designation'],
+            'profile_description' => $member['designation'].' at WeMailers Pvt. Ltd., helping businesses grow through measurable email marketing, automation, and digital acquisition.',
+            'intro_video_url' => null,
+            'intro_video_embed' => null,
+            'review_ids' => [],
             'photo' => $member['photo_path'] ? asset($member['photo_path']) : null,
             'monogram' => $member['monogram'],
             'linkedin_url' => $member['linkedin_url'],

@@ -10,9 +10,9 @@
         description="Share your goals, current email setup, or upcoming campaign priorities. We will review your inquiry and follow up with clear next steps."
     />
 
-    <section class="bg-surface-light py-16 sm:py-20">
+    <section class="bg-surface-light py-10 sm:py-12">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid gap-10 lg:grid-cols-12">
+            <div class="grid gap-8 lg:grid-cols-12">
                 {{-- Left: Contact Form --}}
                 <div class="lg:col-span-7">
                     <div class="rounded-xl border border-surface-border bg-white p-6 sm:p-8">
@@ -150,6 +150,26 @@
                             </div>
 
                             <div>
+                                <label for="phone" class="block text-sm font-semibold text-brand-navy">
+                                    Phone / WhatsApp Number
+                                </label>
+                                <input
+                                    id="phone"
+                                    name="phone"
+                                    type="tel"
+                                    value="{{ old('phone') }}"
+                                    autocomplete="tel"
+                                    aria-invalid="{{ $errors->has('phone') ? 'true' : 'false' }}"
+                                    @error('phone') aria-describedby="phone-error" @enderror
+                                    class="mt-2 block w-full rounded-xl border {{ $errors->has('phone') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+                                    placeholder="+92 300 000 0000 (optional)"
+                                >
+                                @error('phone')
+                                    <p id="phone-error" class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
                                 <label for="message" class="block text-sm font-semibold text-brand-navy">
                                     Project Details <span class="text-rose-600">*</span>
                                 </label>
@@ -171,10 +191,10 @@
                             <div class="pt-2">
                                 <button
                                     type="submit"
-                                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-primary-hover hover:shadow-md active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:w-auto"
+                                    class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-primary px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-black hover:shadow-md active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:w-auto"
                                 >
-                                    Submit Inquiry
-                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                    <span>Submit Inquiry</span>
+                                    <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                                     </svg>
                                 </button>
@@ -218,9 +238,12 @@
                         <div class="mt-6">
                             <a
                                 href="#name"
-                                class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-hover"
+                                class="group inline-flex items-center gap-2 rounded-full bg-brand-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-black"
                             >
-                                Complete the Inquiry Form
+                                <span>Complete the Inquiry Form</span>
+                                <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                </svg>
                             </a>
                         </div>
                     </div>

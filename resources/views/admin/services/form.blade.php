@@ -83,7 +83,7 @@
 
         <div class="grid gap-5 sm:grid-cols-2">
             <div>
-                <label for="image" class="block text-sm font-semibold text-brand-navy">Upload Image (PNG, JPG, JPEG, WebP)</label>
+                <label for="image" class="block text-sm font-semibold text-brand-navy">Primary Image (PNG, JPG, JPEG, WebP)</label>
                 <input
                     id="image"
                     name="image"
@@ -100,10 +100,146 @@
             </div>
         </div>
 
+        <div class="rounded-xl border border-surface-border bg-surface-light/60 p-4" data-gallery-uploader>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <label for="gallery_images" class="block text-sm font-semibold text-brand-navy">
+                        Additional Scrollable Gallery Images (Multiple)
+                    </label>
+                    <p class="mt-0.5 text-xs text-gray-500">
+                        Add as many images as you want (you can select multiple at once or add more one by one).
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    data-gallery-add-btn
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-primary-hover"
+                >
+                    <span>+ Add Images</span>
+                </button>
+            </div>
+
+            <input
+                id="gallery_images"
+                name="gallery_images[]"
+                type="file"
+                multiple
+                accept="image/*,.png,.jpg,.jpeg,.webp"
+                data-gallery-input
+                class="sr-only"
+            >
+
+            <div data-gallery-preview-wrapper class="mt-3 hidden">
+                <p class="text-xs font-semibold uppercase tracking-wider text-brand-primary">
+                    Queued Images to Upload (<span data-gallery-count>0</span>)
+                </p>
+                <div data-gallery-preview-grid class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+            </div>
+
+            @error('gallery_images') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+            @error('gallery_images.*') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+
+            @if ($isEdit && ! empty($service->gallery_images))
+                <div class="mt-4">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Current Gallery Images (check to remove)</p>
+                    <div class="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                        @foreach ($service->gallery_images as $galleryPath)
+                            <label class="group relative block cursor-pointer overflow-hidden rounded-lg border border-surface-border bg-white p-1.5">
+                                <img
+                                    src="{{ $service->resolveImagePath($galleryPath) }}"
+                                    alt="{{ $service->title }} gallery image"
+                                    class="aspect-[16/10] w-full rounded object-cover"
+                                >
+                                <span class="mt-1.5 flex items-center gap-1.5 text-[11px] font-medium text-rose-600">
+                                    <input type="checkbox" name="remove_gallery_images[]" value="{{ $galleryPath }}" class="rounded border-gray-300 text-rose-600 focus:ring-rose-500">
+                                    Remove
+                                </span>
+                            </label>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+
         <div class="pt-2">
             <button type="submit" class="rounded-full bg-brand-primary px-7 py-3 text-sm font-semibold text-white hover:bg-brand-primary-hover">
                 {{ $isEdit ? 'Update Service' : 'Create Service' }}
             </button>
         </div>
     </form>
+
+    <script>
+        (() => {
+            const uploader = document.querySelector('[data-gallery-uploader]');
+            if (!uploader) return;
+
+            const input = uploader.querySelector('[data-gallery-input]');
+            const addBtn = uploader.querySelector('[data-gallery-add-btn]');
+            const previewWrapper = uploader.querySelector('[data-gallery-preview-wrapper]');
+            const previewGrid = uploader.querySelector('[data-gallery-preview-grid]');
+            const countEl = uploader.querySelector('[data-gallery-count]');
+
+            let queued = new DataTransfer();
+
+            const renderPreviews = () => {
+                previewGrid.innerHTML = '';
+                const files = Array.from(queued.files);
+                countEl.textContent = String(files.length);
+                previewWrapper.classList.toggle('hidden', files.length === 0);
+
+                files.forEach((file, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'relative overflow-hidden rounded-lg border border-surface-border bg-white p-1.5';
+
+                    const img = document.createElement('img');
+                    img.className = 'aspect-[16/10] w-full rounded object-cover';
+                    img.alt = file.name;
+                    img.src = URL.createObjectURL(file);
+                    img.onload = () => URL.revokeObjectURL(img.src);
+
+                    const footer = document.createElement('div');
+                    footer.className = 'mt-1.5 flex items-center justify-between gap-1';
+
+                    const name = document.createElement('span');
+                    name.className = 'truncate text-[11px] text-gray-600';
+                    name.textContent = file.name;
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.type = 'button';
+                    removeBtn.className = 'shrink-0 text-[11px] font-semibold text-rose-600 hover:underline';
+                    removeBtn.textContent = 'Remove';
+                    removeBtn.addEventListener('click', () => {
+                        const next = new DataTransfer();
+                        Array.from(queued.files).forEach((f, i) => {
+                            if (i !== index) next.items.add(f);
+                        });
+                        queued = next;
+                        input.files = queued.files;
+                        renderPreviews();
+                    });
+
+                    footer.appendChild(name);
+                    footer.appendChild(removeBtn);
+                    card.appendChild(img);
+                    card.appendChild(footer);
+                    previewGrid.appendChild(card);
+                });
+            };
+
+            addBtn?.addEventListener('click', () => input?.click());
+
+            input?.addEventListener('change', () => {
+                Array.from(input.files || []).forEach((file) => {
+                    const exists = Array.from(queued.files).some(
+                        (f) => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified
+                    );
+                    if (!exists) {
+                        queued.items.add(file);
+                    }
+                });
+                input.files = queued.files;
+                renderPreviews();
+            });
+        })();
+    </script>
 @endsection

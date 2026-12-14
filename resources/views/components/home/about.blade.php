@@ -15,9 +15,9 @@
     ];
 @endphp
 
-<section id="about" class="scroll-mt-20 border-t border-surface-border bg-white py-16 sm:py-20">
+<section id="about" class="scroll-mt-20 border-t border-surface-border bg-white py-10 sm:py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div class="reveal lg:col-span-6">
                 <div class="rounded-2xl border border-surface-border bg-surface-light p-2.5 shadow-sm">
                     <div class="overflow-hidden rounded-xl">

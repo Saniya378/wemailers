@@ -28,7 +28,7 @@ Route::middleware(TrackPageView::class)->group(function (): void {
     Route::get('/', HomeController::class)->name('home');
     Route::get('/about', AboutController::class)->name('about');
     Route::get('/services', ServicesController::class)->name('services');
-    Route::get('/portfolio', PortfolioController::class)->name('portfolio');
+    Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio');
     Route::get('/team', TeamController::class)->name('team');
     Route::get('/reviews', [ReviewsController::class, 'index'])->name('reviews');
     Route::get('/reviews/invite/{token}', [ReviewsController::class, 'invite'])->name('reviews.invite');

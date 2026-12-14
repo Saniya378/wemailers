@@ -27,6 +27,7 @@ class ServiceItem extends Model
         'description',
         'image_path',
         'image_alt',
+        'gallery_images',
         'includes',
         'benefits',
         'sort_order',
@@ -43,6 +44,7 @@ class ServiceItem extends Model
         return [
             'includes' => 'array',
             'benefits' => 'array',
+            'gallery_images' => 'array',
             'is_active' => 'boolean',
             'sort_order' => 'integer',
         ];
@@ -65,23 +67,49 @@ class ServiceItem extends Model
     }
 
     /**
-     * Resolve the public URL for the service image.
+     * Resolve a stored or public image path to a full URL.
      */
-    public function resolvedImageUrl(): string
+    public function resolveImagePath(?string $path): string
     {
-        if (empty($this->image_path)) {
+        if (empty($path)) {
             return asset('images/services-strategy.jpg');
         }
 
-        if (str_starts_with($this->image_path, 'http://') || str_starts_with($this->image_path, 'https://')) {
-            return $this->image_path;
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
         }
 
-        if (str_starts_with($this->image_path, 'images/') || str_starts_with($this->image_path, 'storage/')) {
-            return asset($this->image_path);
+        if (str_starts_with($path, 'images/') || str_starts_with($path, 'storage/')) {
+            return asset($path);
         }
 
-        return asset('storage/'.ltrim($this->image_path, '/'));
+        return asset('storage/'.ltrim($path, '/'));
+    }
+
+    /**
+     * Resolve the public URL for the primary service image.
+     */
+    public function resolvedImageUrl(): string
+    {
+        return $this->resolveImagePath($this->image_path);
+    }
+
+    /**
+     * Resolve all public image URLs (primary + gallery) for the service carousel.
+     *
+     * @return list<string>
+     */
+    public function resolvedGalleryUrls(): array
+    {
+        $urls = [$this->resolvedImageUrl()];
+
+        foreach ($this->gallery_images ?? [] as $path) {
+            if (is_string($path) && $path !== '') {
+                $urls[] = $this->resolveImagePath($path);
+            }
+        }
+
+        return array_values(array_unique($urls));
     }
 
     /**
@@ -102,6 +130,7 @@ class ServiceItem extends Model
                     'short_description' => $service->short_description,
                     'description' => $service->description,
                     'image' => $service->resolvedImageUrl(),
+                    'images' => $service->resolvedGalleryUrls(),
                     'image_alt' => $service->image_alt ?: $service->title,
                     'includes' => $service->includes ?? [],
                     'benefits' => $service->benefits ?? [],
@@ -117,6 +146,7 @@ class ServiceItem extends Model
             'short_description' => $service['short_description'],
             'description' => $service['description'],
             'image' => asset($service['image_path']),
+            'images' => [asset($service['image_path']), asset('images/hero-agency.jpg'), asset('images/about-collaboration.jpg')],
             'image_alt' => $service['image_alt'],
             'includes' => $service['includes'],
             'benefits' => $service['benefits'],

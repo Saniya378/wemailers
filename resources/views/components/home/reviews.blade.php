@@ -3,7 +3,7 @@
 @endphp
 
 @if ($reviews->isNotEmpty())
-    <section id="reviews" class="scroll-mt-20 border-t border-surface-border bg-surface-light py-16 sm:py-20">
+    <section id="reviews" class="scroll-mt-20 border-t border-surface-border bg-surface-light py-10 sm:py-12">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="reveal max-w-2xl">
                 <span class="inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary">
@@ -14,7 +14,7 @@
                 </h2>
             </div>
 
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="auto-grid-lg mt-8">
                 @foreach ($reviews as $review)
                     <article class="reveal flex flex-col justify-between rounded-2xl border border-surface-border bg-white p-6 shadow-2xs">
                         <div>

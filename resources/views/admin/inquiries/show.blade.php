@@ -18,6 +18,9 @@
                     <h2 class="font-display text-2xl font-extrabold text-brand-navy">{{ $inquiry->name }}</h2>
                     <p class="mt-1 text-sm text-gray-600">
                         <a href="mailto:{{ $inquiry->email }}" class="font-medium text-brand-primary hover:underline">{{ $inquiry->email }}</a>
+                        @if ($inquiry->phone)
+                            &middot; <a href="tel:{{ preg_replace('/[^+\d]/', '', $inquiry->phone) }}" class="font-medium text-brand-navy hover:underline">{{ $inquiry->phone }}</a>
+                        @endif
                         @if ($inquiry->company)
                             &middot; {{ $inquiry->company }}
                         @endif

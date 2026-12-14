@@ -19,7 +19,7 @@
     ];
 @endphp
 
-<section id="achievements" class="scroll-mt-20 border-t border-surface-border bg-surface-light py-14 sm:py-18">
+<section id="achievements" class="scroll-mt-20 border-t border-surface-border bg-surface-light py-10 sm:py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="reveal text-center">
             <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-amber-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
@@ -30,7 +30,7 @@
             </h2>
         </div>
 
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="auto-grid-sm mt-8">
             @foreach ($stats as $index => $stat)
                 @php $isGold = $index % 2 === 1; @endphp
                 <div @class([

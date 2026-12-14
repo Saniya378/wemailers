@@ -57,6 +57,7 @@ class ContactController extends Controller
         ContactInquiry::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
             'company' => $validated['company'] ?? null,
             'service_interest' => $validated['service_interest'],
             'message' => $validated['message'],

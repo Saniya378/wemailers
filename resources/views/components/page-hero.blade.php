@@ -4,10 +4,10 @@
     'description',
 ])
 
-<section class="border-b border-surface-border bg-white pb-12 pt-14 sm:pb-16 sm:pt-20">
+<section class="border-b border-surface-border bg-white pb-8 pt-10 sm:pb-10 sm:pt-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         @isset($aside)
-            <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
                 <div class="lg:col-span-7">
                     <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
                         {{ $eyebrow }}

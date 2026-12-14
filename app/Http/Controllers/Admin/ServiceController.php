@@ -28,6 +28,7 @@ class ServiceController extends Controller
                 'sort_order' => 0,
                 'includes' => [],
                 'benefits' => [],
+                'gallery_images' => [],
             ]),
             'isEdit' => false,
         ]);
@@ -65,6 +66,12 @@ class ServiceController extends Controller
             Storage::disk('public')->delete($service->image_path);
         }
 
+        foreach ($service->gallery_images ?? [] as $galleryPath) {
+            if (is_string($galleryPath) && ! str_starts_with($galleryPath, 'images/')) {
+                Storage::disk('public')->delete($galleryPath);
+            }
+        }
+
         $service->delete();
 
         return redirect()
@@ -87,6 +94,29 @@ class ServiceController extends Controller
             $imagePath = $request->file('image')->store('services', 'public');
         }
 
+        $gallery = is_array($existing?->gallery_images) ? $existing->gallery_images : [];
+        $toRemove = $request->input('remove_gallery_images', []);
+
+        if (is_array($toRemove) && $toRemove !== []) {
+            $gallery = array_values(array_filter($gallery, function (string $path) use ($toRemove): bool {
+                if (in_array($path, $toRemove, true)) {
+                    if (! str_starts_with($path, 'images/')) {
+                        Storage::disk('public')->delete($path);
+                    }
+
+                    return false;
+                }
+
+                return true;
+            }));
+        }
+
+        foreach ($request->file('gallery_images', []) as $file) {
+            if ($file && $file->isValid()) {
+                $gallery[] = $file->store('services', 'public');
+            }
+        }
+
         return [
             'title' => $validated['title'],
             'slug' => $validated['slug'],
@@ -95,6 +125,7 @@ class ServiceController extends Controller
             'description' => $validated['description'],
             'image_path' => $imagePath ?: null,
             'image_alt' => ! empty($validated['image_alt']) ? $validated['image_alt'] : $validated['title'],
+            'gallery_images' => array_values(array_unique($gallery)),
             'includes' => $this->splitLines($validated['includes_text']),
             'benefits' => $this->splitLines($validated['benefits_text']),
             'sort_order' => (int) $validated['sort_order'],

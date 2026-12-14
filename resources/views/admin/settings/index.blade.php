@@ -39,6 +39,25 @@
                     <label for="facebook_url" class="block text-sm font-semibold text-brand-navy">Company Facebook URL</label>
                     <input id="facebook_url" name="facebook_url" type="url" value="{{ old('facebook_url', $facebookUrl) }}" placeholder="https://www.facebook.com/wemailers" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
                 </div>
+                <div class="sm:col-span-2">
+                    <label for="whatsapp_url" class="block text-sm font-semibold text-brand-navy">Company WhatsApp URL</label>
+                    <input id="whatsapp_url" name="whatsapp_url" type="url" value="{{ old('whatsapp_url', $whatsappUrl) }}" placeholder="https://wa.me/923000000000" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                </div>
+            </div>
+
+            <div class="grid gap-5 border-t border-surface-border pt-5 sm:grid-cols-2">
+                <div>
+                    <label for="contact_email" class="block text-sm font-semibold text-brand-navy">Footer Contact Email</label>
+                    <input id="contact_email" name="contact_email" type="email" value="{{ old('contact_email', $contactEmail) }}" placeholder="hello@wemailers.com" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                </div>
+                <div>
+                    <label for="contact_phone" class="block text-sm font-semibold text-brand-navy">Footer Contact Phone</label>
+                    <input id="contact_phone" name="contact_phone" type="text" value="{{ old('contact_phone', $contactPhone) }}" placeholder="+92 300 000 0000" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                </div>
+                <div class="sm:col-span-2">
+                    <label for="contact_address" class="block text-sm font-semibold text-brand-navy">Footer Address / Location</label>
+                    <input id="contact_address" name="contact_address" type="text" value="{{ old('contact_address', $contactAddress) }}" placeholder="Lahore, Pakistan · Serving Global Clients" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                </div>
             </div>
 
             <button type="submit" class="rounded-full bg-brand-primary px-7 py-2.5 text-sm font-semibold text-white hover:bg-brand-primary-hover">

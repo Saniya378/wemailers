@@ -23,7 +23,7 @@
     ];
 @endphp
 
-<section id="process" class="scroll-mt-20 border-t border-surface-border bg-surface-light py-16 sm:py-20">
+<section id="process" class="scroll-mt-20 border-t border-surface-border bg-surface-light py-10 sm:py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="reveal max-w-2xl">
             <span class="inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary">
@@ -34,7 +34,7 @@
             </h2>
         </div>
 
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="auto-grid-sm mt-8">
             @foreach ($stages as $stage)
                 <div class="reveal group rounded-2xl border border-surface-border bg-white p-6 shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-brand-primary/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary transition-colors group-hover:bg-brand-primary group-hover:text-white">

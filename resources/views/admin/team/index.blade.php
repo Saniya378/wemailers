@@ -4,8 +4,8 @@
 @section('heading', 'Team Members')
 
 @section('content')
-    <div class="mb-6 flex items-center justify-between">
-        <p class="text-sm text-gray-600">Manage team specialists displayed on the public website.</p>
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm text-gray-600">Manage team specialists and their individual popup profiles.</p>
         <a href="{{ route('admin.team.create') }}" class="rounded-full bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-primary-hover">
             + Add Member
         </a>

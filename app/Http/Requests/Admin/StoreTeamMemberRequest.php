@@ -23,6 +23,13 @@ class StoreTeamMemberRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:120'],
             'designation' => ['required', 'string', 'max:120'],
+            'profile_title' => ['nullable', 'string', 'max:200'],
+            'profile_description' => ['nullable', 'string', 'max:5000'],
+            'intro_video_url' => ['nullable', 'url', 'max:500'],
+            'intro_video' => ['nullable', 'file', 'mimes:mp4,webm,mov', 'max:20480'],
+            'remove_intro_video' => ['nullable', 'boolean'],
+            'review_ids' => ['nullable', 'array'],
+            'review_ids.*' => ['integer', 'exists:client_reviews,id'],
             'monogram' => ['required', 'string', 'max:4'],
             'linkedin_url' => ['nullable', 'url', 'max:255'],
             'figma_url' => ['nullable', 'url', 'max:255'],

@@ -10,8 +10,8 @@
         description="General terms governing access to and use of the WeMailers Pvt. Ltd. website."
     />
 
-    <section class="bg-white py-16 sm:py-20">
-        <div class="mx-auto max-w-4xl space-y-10 px-4 text-base leading-[1.75] text-slate-600 sm:px-6 lg:px-8">
+    <section class="bg-white py-10 sm:py-12">
+        <div class="mx-auto max-w-4xl space-y-8 px-4 text-base leading-[1.75] text-slate-600 sm:px-6 lg:px-8">
             <div>
                 <h2 class="font-display text-2xl font-extrabold text-brand-navy">1. Website Purpose</h2>
                 <p class="mt-3">

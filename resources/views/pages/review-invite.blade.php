@@ -10,7 +10,7 @@
         description="Thank you for partnering with WeMailers. Your honest feedback helps us improve and guide future clients."
     />
 
-    <section class="bg-surface-light py-16 sm:py-20">
+    <section class="bg-surface-light py-10 sm:py-12">
         <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
             <div class="mb-6 rounded-2xl border border-brand-primary/20 bg-white px-5 py-4 shadow-2xs">
                 <p class="text-xs font-semibold uppercase tracking-wider text-brand-primary">Verified Client Account</p>

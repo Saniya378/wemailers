@@ -74,8 +74,10 @@
                                 <span @class([
                                     'inline-flex rounded-full px-2.5 py-1 text-xs font-semibold',
                                     'bg-rose-50 text-brand-primary' => $inquiry->status === 'new',
-                                    'bg-amber-50 text-amber-700' => $inquiry->status === 'in_review',
-                                    'bg-emerald-50 text-emerald-700' => $inquiry->status === 'replied',
+                                    'bg-amber-50 text-amber-700' => in_array($inquiry->status, ['in_review', 'pending'], true),
+                                    'bg-sky-50 text-sky-700' => in_array($inquiry->status, ['project_started', 'in_progress'], true),
+                                    'bg-emerald-50 text-emerald-700' => in_array($inquiry->status, ['replied', 'completed'], true),
+                                    'bg-rose-100 text-rose-700' => $inquiry->status === 'rejected',
                                     'bg-gray-100 text-gray-600' => $inquiry->status === 'archived',
                                 ])>
                                     {{ $inquiry->statusLabel() }}

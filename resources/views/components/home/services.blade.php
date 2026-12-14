@@ -2,7 +2,7 @@
     $services = \App\Models\ServiceItem::publicList();
 @endphp
 
-<section id="services" class="scroll-mt-20 bg-white py-16 sm:py-20">
+<section id="services" class="scroll-mt-20 bg-white py-10 sm:py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div class="max-w-2xl">
@@ -16,7 +16,7 @@
 
             <a
                 href="{{ route('services') }}"
-                class="group inline-flex shrink-0 items-center gap-2 rounded-xl border border-surface-border bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy shadow-2xs transition-all duration-200 hover:border-brand-primary hover:bg-brand-primary hover:text-white"
+                class="group inline-flex shrink-0 items-center gap-2 rounded-full border border-surface-border bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy shadow-2xs transition-all duration-200 hover:border-black hover:bg-black hover:text-white"
             >
                 <span>Explore full scope</span>
                 <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
@@ -25,7 +25,7 @@
             </a>
         </div>
 
-        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="auto-grid-lg mt-8">
             @foreach ($services as $service)
                 <a
                     href="{{ $service['href'] }}"

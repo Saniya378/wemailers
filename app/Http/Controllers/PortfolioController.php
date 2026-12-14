@@ -9,11 +9,11 @@ use Illuminate\Http\Request;
 class PortfolioController extends Controller
 {
     /**
-     * Display the public Portfolio page grouped into sections by platform.
+     * Display the public Portfolio page.
      */
-    public function __invoke(Request $request): View
+    public function index(Request $request): View
     {
-        $activePlatform = trim((string) $request->query('platform', ''));
+        $activeCategory = trim((string) $request->query('category', ''));
         $search = trim((string) $request->query('search', ''));
 
         $allPublished = PortfolioItem::query()
@@ -22,13 +22,17 @@ class PortfolioController extends Controller
             ->ordered()
             ->get();
 
-        $availablePlatforms = collect(PortfolioItem::PLATFORMS)
-            ->merge($allPublished->pluck('platform')->filter())
+        $availableCategories = collect(PortfolioItem::CASE_STUDY_CATEGORIES)
+            ->merge($allPublished->pluck('category')->filter())
             ->unique()
             ->values();
 
-        $filtered = $allPublished
-            ->when($activePlatform !== '', fn ($col) => $col->where('platform', $activePlatform))
+        $projects = $allPublished
+            ->when($activeCategory !== '', function ($col) use ($activeCategory) {
+                $needle = mb_strtolower($activeCategory);
+
+                return $col->filter(fn (PortfolioItem $item): bool => mb_strtolower($item->category) === $needle);
+            })
             ->when($search !== '', function ($col) use ($search) {
                 $needle = mb_strtolower($search);
 
@@ -36,24 +40,16 @@ class PortfolioController extends Controller
                     return str_contains(mb_strtolower($item->title), $needle)
                         || str_contains(mb_strtolower($item->platform), $needle)
                         || str_contains(mb_strtolower($item->category), $needle)
-                        || str_contains(mb_strtolower((string) $item->client_name), $needle)
+                        || str_contains(mb_strtolower((string) $item->business_name), $needle)
                         || str_contains(mb_strtolower($item->summary), $needle);
                 });
             })
             ->values();
 
-        $sections = $filtered
-            ->groupBy(fn (PortfolioItem $item): string => $item->platform ?: 'Direct')
-            ->sortBy(function ($group, string $platform): int {
-                $index = array_search($platform, PortfolioItem::PLATFORMS, true);
-
-                return $index === false ? 999 : $index;
-            });
-
         return view('pages.portfolio', [
-            'sections' => $sections,
-            'platforms' => $availablePlatforms,
-            'activePlatform' => $activePlatform,
+            'projects' => $projects,
+            'categories' => $availableCategories,
+            'activeCategory' => $activeCategory,
             'search' => $search,
         ]);
     }
