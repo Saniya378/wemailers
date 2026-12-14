@@ -325,9 +325,6 @@
                 if (!p) return;
 
                 let badgesHtml = `<span class="inline-flex rounded-full border border-amber-300/80 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">${esc(p.category)}</span>`;
-                if (p.platform) {
-                    badgesHtml += `<span class="inline-flex rounded-full border border-brand-primary/25 bg-brand-primary/8 px-3 py-1 text-xs font-semibold text-brand-primary">${esc(p.platform)}</span>`;
-                }
                 if (p.business_name) {
                     badgesHtml += `<span class="inline-flex rounded-full border border-surface-border bg-white px-3 py-1 text-xs font-semibold text-brand-navy">Business: ${esc(p.business_name)}</span>`;
                 }

@@ -22,7 +22,7 @@
                 <div><dt class="text-xs text-gray-500">Contact</dt><dd class="font-semibold text-brand-navy">{{ $client->contact_name }}</dd></div>
                 <div><dt class="text-xs text-gray-500">Email</dt><dd class="text-brand-primary">{{ $client->email }}</dd></div>
                 <div><dt class="text-xs text-gray-500">Country</dt><dd>{{ $client->country ?: '—' }}</dd></div>
-                <div><dt class="text-xs text-gray-500">Account Manager</dt><dd>{{ $client->accountManager?->name ?? 'Unassigned' }}</dd></div>
+                <div><dt class="text-xs text-gray-500">Account Manager</dt><dd>{{ $client->managerName() }}</dd></div>
                 <div><dt class="text-xs text-gray-500">Status</dt><dd class="capitalize font-semibold">{{ $client->status }}</dd></div>
                 @if ($client->notes)
                     <div class="border-t border-surface-border pt-3"><dt class="text-xs text-gray-500">Notes</dt><dd class="mt-1 text-xs leading-relaxed text-gray-600">{{ $client->notes }}</dd></div>

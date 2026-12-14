@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreClientRequest;
 use App\Models\AuditLog;
 use App\Models\Client;
+use App\Models\TeamMember;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -19,7 +20,7 @@ class ClientController extends Controller
         $search = trim((string) $request->query('search', ''));
 
         $clients = Client::query()
-            ->with('accountManager')
+            ->with(['accountManager', 'teamMember'])
             ->withCount(['projects', 'invoices'])
             ->when($status !== '', fn ($q) => $q->where('status', $status))
             ->when($search !== '', function ($q) use ($search): void {
@@ -44,7 +45,7 @@ class ClientController extends Controller
     {
         return view('admin.clients.form', [
             'client' => new Client(['status' => 'active']),
-            'managers' => User::query()->where('is_active', true)->orderBy('name')->get(),
+            'teamMembers' => TeamMember::query()->active()->ordered()->get(),
             'isEdit' => false,
         ]);
     }
@@ -61,7 +62,7 @@ class ClientController extends Controller
 
     public function show(Client $client): View
     {
-        $client->load(['accountManager', 'projects.manager', 'invoices']);
+        $client->load(['accountManager', 'teamMember', 'projects.manager', 'invoices']);
 
         return view('admin.clients.show', [
             'client' => $client,
@@ -72,7 +73,7 @@ class ClientController extends Controller
     {
         return view('admin.clients.form', [
             'client' => $client,
-            'managers' => User::query()->where('is_active', true)->orderBy('name')->get(),
+            'teamMembers' => TeamMember::query()->active()->ordered()->get(),
             'isEdit' => true,
         ]);
     }

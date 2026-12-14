@@ -35,7 +35,7 @@
                         <th class="px-5 py-3.5">Account Manager</th>
                         <th class="px-5 py-3.5">Projects / Invoices</th>
                         <th class="px-5 py-3.5">Status</th>
-                        <th class="px-5 py-3.5 text-right">Actions</th>
+                        <th class="px-5 py-3.5 text-right whitespace-nowrap">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-surface-border">
@@ -48,9 +48,9 @@
                                 <p class="text-xs text-gray-500">{{ $client->contact_name }} &middot; {{ $client->email }}</p>
                             </td>
                             <td class="px-5 py-4 text-xs text-gray-600">{{ $client->country ?: '—' }}</td>
-                            <td class="px-5 py-4 text-xs text-gray-600">{{ $client->accountManager?->name ?? 'Unassigned' }}</td>
-                            <td class="px-5 py-4 font-mono text-xs text-gray-600">{{ $client->projects_count }} / {{ $client->invoices_count }}</td>
-                            <td class="px-5 py-4">
+                            <td class="px-5 py-4 text-xs text-gray-600 whitespace-nowrap">{{ $client->managerName() }}</td>
+                            <td class="px-5 py-4 font-mono text-xs text-gray-600 whitespace-nowrap">{{ $client->projects_count }} / {{ $client->invoices_count }}</td>
+                            <td class="px-5 py-4 whitespace-nowrap">
                                 <span @class([
                                     'inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize',
                                     'bg-emerald-50 text-emerald-700' => $client->status === 'active',
@@ -61,10 +61,18 @@
                                     {{ $client->status }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4 text-right text-xs font-semibold">
-                                <a href="{{ route('admin.clients.show', $client) }}" class="text-brand-navy hover:text-brand-primary">View</a>
-                                <span class="mx-1.5 text-gray-300">|</span>
-                                <a href="{{ route('admin.clients.edit', $client) }}" class="text-brand-primary hover:underline">Edit</a>
+                            <td class="px-5 py-4 text-right text-xs font-semibold whitespace-nowrap">
+                                <div class="inline-flex items-center justify-end gap-2.5">
+                                    <a href="{{ route('admin.clients.show', $client) }}" class="text-brand-navy hover:text-brand-primary">View</a>
+                                    <span class="text-gray-300" aria-hidden="true">|</span>
+                                    <a href="{{ route('admin.clients.edit', $client) }}" class="text-brand-primary hover:underline">Edit</a>
+                                    <span class="text-gray-300" aria-hidden="true">|</span>
+                                    <form method="POST" action="{{ route('admin.clients.destroy', $client) }}" class="inline" onsubmit="return confirm('Delete this client?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-gray-500 transition-colors hover:text-rose-600">Delete</button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @empty

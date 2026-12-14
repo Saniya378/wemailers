@@ -40,7 +40,7 @@ class StoreTeamMemberRequest extends FormRequest
             'sort_order' => [
                 'required',
                 'integer',
-                'min:0',
+                'min:1',
                 'max:999',
                 Rule::unique('team_members', 'sort_order')->ignore($teamMember),
             ],

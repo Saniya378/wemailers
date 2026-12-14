@@ -8,7 +8,7 @@
 ])
 
 @php
-    $teamMembers = $members ?? \App\Models\TeamMember::publicList();
+    $teamMembers = $members ?? \App\Models\TeamMember::publicList(featuredOnly: (bool) $showPageLink);
     $clientReviews = \App\Models\ClientReview::publicList();
 @endphp
 

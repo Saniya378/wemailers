@@ -131,10 +131,16 @@ class TeamMember extends Model
      *
      * @return Collection<int, array<string, mixed>>
      */
-    public static function publicList(): Collection
+    public static function publicList(bool $featuredOnly = false): Collection
     {
         if (Schema::hasTable('team_members')) {
-            $records = self::query()->active()->ordered()->get();
+            $query = self::query()->active()->ordered();
+
+            if ($featuredOnly) {
+                $query->whereIn('sort_order', [1, 2, 3])->limit(3);
+            }
+
+            $records = $query->get();
 
             if ($records->isNotEmpty()) {
                 return $records->map(fn (self $member): array => [

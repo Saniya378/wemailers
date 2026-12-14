@@ -18,6 +18,7 @@ class Client extends Model
         'website',
         'status',
         'account_manager_id',
+        'team_member_id',
         'notes',
         'review_token',
         'is_demo',
@@ -33,6 +34,16 @@ class Client extends Model
     public function accountManager(): BelongsTo
     {
         return $this->belongsTo(User::class, 'account_manager_id');
+    }
+
+    public function teamMember(): BelongsTo
+    {
+        return $this->belongsTo(TeamMember::class);
+    }
+
+    public function managerName(): string
+    {
+        return $this->teamMember?->name ?? $this->accountManager?->name ?? 'Unassigned';
     }
 
     public function projects(): HasMany

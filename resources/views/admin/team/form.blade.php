@@ -44,7 +44,7 @@
 
             <div>
                 <label for="sort_order" class="block text-sm font-semibold text-brand-navy">Sort Order *</label>
-                <input id="sort_order" name="sort_order" type="number" min="0" value="{{ old('sort_order', $member->sort_order ?? 1) }}" required class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                <input id="sort_order" name="sort_order" type="number" min="1" value="{{ old('sort_order', $member->sort_order ?? 1) }}" required class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
                 @error('sort_order') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
             </div>
 
