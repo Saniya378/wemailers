@@ -51,12 +51,18 @@ class ClientReview extends Model
      *
      * @return Collection<int, self>
      */
-    public static function publicList(): Collection
+    public static function publicList(bool $featuredOnly = false): Collection
     {
         if (! Schema::hasTable('client_reviews')) {
             return collect();
         }
 
-        return self::query()->published()->ordered()->limit(6)->get();
+        $query = self::query()->published()->ordered();
+
+        if ($featuredOnly) {
+            $query->whereIn('sort_order', [1, 2, 3])->limit(3);
+        }
+
+        return $query->get();
     }
 }

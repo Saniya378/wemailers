@@ -69,7 +69,7 @@ class ReviewsController extends Controller
             'role_or_company' => $validated['role_or_company'] ?: $client->company_name,
             'quote' => $validated['quote'],
             'rating' => (int) $validated['rating'],
-            'sort_order' => 0,
+            'sort_order' => ((int) (ClientReview::query()->max('sort_order') ?? 0)) + 1,
             'is_published' => false,
             'submission_source' => 'public_email',
         ]);
@@ -125,7 +125,7 @@ class ReviewsController extends Controller
             'role_or_company' => $validated['role_or_company'] ?: $client->company_name,
             'quote' => $validated['quote'],
             'rating' => (int) $validated['rating'],
-            'sort_order' => 0,
+            'sort_order' => ((int) (ClientReview::query()->max('sort_order') ?? 0)) + 1,
             'is_published' => false,
             'submission_source' => 'invite_link',
         ]);

@@ -22,8 +22,10 @@ class ClientReviewController extends Controller
 
     public function create(): View
     {
+        $nextOrder = ((int) (ClientReview::query()->max('sort_order') ?? 0)) + 1;
+
         return view('admin.reviews.form', [
-            'review' => new ClientReview(['rating' => 5, 'sort_order' => 0, 'is_published' => true]),
+            'review' => new ClientReview(['rating' => 5, 'sort_order' => $nextOrder, 'is_published' => true]),
             'isEdit' => false,
         ]);
     }
