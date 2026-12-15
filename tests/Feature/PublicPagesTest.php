@@ -124,6 +124,7 @@ class PublicPagesTest extends TestCase
         $response = $this->post(route('contact.store'), [
             'name' => 'Alex Rivera',
             'email' => 'alex@example.com',
+            'phone' => '+92 300 000 0000',
             'company' => 'Example Corp',
             'service_interest' => 'Email Marketing',
             'message' => 'We would like to discuss our international email marketing roadmap.',
@@ -157,6 +158,7 @@ class PublicPagesTest extends TestCase
         $response = $this->post(route('contact.store'), [
             'name' => 'Bot User',
             'email' => 'bot@example.com',
+            'phone' => '+92 300 000 0000',
             'service_interest' => 'General Inquiry',
             'message' => 'Automated spam payload that should not be saved.',
             'company_fax_hp' => 'http://spam.example.com',
@@ -176,6 +178,7 @@ class PublicPagesTest extends TestCase
         $response = $this->from(route('contact'))->post(route('contact.store'), [
             'name' => 'Alex Rivera',
             'email' => 'alex@example.com',
+            'phone' => '+92 300 000 0000',
             'company' => 'Example Corp',
             'service_interest' => 'Email Marketing',
             'message' => 'We would like to discuss our international email marketing roadmap.',

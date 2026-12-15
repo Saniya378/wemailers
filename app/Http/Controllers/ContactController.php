@@ -6,9 +6,11 @@ use App\Http\Requests\ContactInquiryRequest;
 use App\Mail\ContactConfirmationMail;
 use App\Mail\ContactInquiryMail;
 use App\Models\ContactInquiry;
+use App\Models\Setting;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
@@ -83,6 +85,35 @@ class ContactController extends Controller
                 'email' => $validated['email'],
                 'error' => $exception->getMessage(),
             ]);
+        }
+
+        $apiEndpoint = trim((string) Setting::getValue('api_endpoint_url', ''));
+        $apiKey = trim((string) Setting::getValue('api_key', ''));
+        $whatsappTarget = trim((string) Setting::getValue('whatsapp_url', ''));
+
+        if ($apiEndpoint !== '') {
+            try {
+                $pending = Http::timeout(5)->acceptJson();
+                if ($apiKey !== '') {
+                    $pending = $pending->withToken($apiKey);
+                }
+
+                $pending->post($apiEndpoint, [
+                    'event' => 'contact_inquiry',
+                    'name' => $validated['name'],
+                    'email' => $validated['email'],
+                    'phone' => $validated['phone'] ?? null,
+                    'company' => $validated['company'] ?? null,
+                    'service_interest' => $validated['service_interest'],
+                    'message' => $validated['message'],
+                    'whatsapp_target' => $whatsappTarget ?: null,
+                    'submitted_at' => now()->toIso8601String(),
+                ]);
+            } catch (Throwable $exception) {
+                Log::warning('Inquiry WhatsApp/API webhook dispatch failed.', [
+                    'error' => $exception->getMessage(),
+                ]);
+            }
         }
 
         return redirect()

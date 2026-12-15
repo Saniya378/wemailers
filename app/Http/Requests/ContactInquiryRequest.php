@@ -44,7 +44,7 @@ class ContactInquiryRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'string', 'email:rfc', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:40'],
+            'phone' => ['required', 'string', 'max:40'],
             'company' => ['nullable', 'string', 'max:150'],
             'service_interest' => ['required', 'string', Rule::in(self::serviceOptions())],
             'message' => ['required', 'string', 'min:10', 'max:3000'],

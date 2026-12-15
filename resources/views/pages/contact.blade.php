@@ -151,18 +151,19 @@
 
                             <div>
                                 <label for="phone" class="block text-sm font-semibold text-brand-navy">
-                                    Phone / WhatsApp Number
+                                    Phone / WhatsApp Number <span class="text-rose-600">*</span>
                                 </label>
                                 <input
                                     id="phone"
                                     name="phone"
                                     type="tel"
                                     value="{{ old('phone') }}"
+                                    required
                                     autocomplete="tel"
                                     aria-invalid="{{ $errors->has('phone') ? 'true' : 'false' }}"
                                     @error('phone') aria-describedby="phone-error" @enderror
                                     class="mt-2 block w-full rounded-xl border {{ $errors->has('phone') ? 'border-rose-400' : 'border-surface-border' }} bg-white px-4 py-3 text-sm text-brand-navy shadow-2xs transition-colors focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
-                                    placeholder="+92 300 000 0000 (optional)"
+                                    placeholder="+92 300 000 0000"
                                 >
                                 @error('phone')
                                     <p id="phone-error" class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
