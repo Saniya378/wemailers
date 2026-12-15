@@ -146,9 +146,13 @@
         }
 
         .animate-marquee {
-            animation: none;
+            animation: none !important;
             flex-wrap: wrap;
             width: 100%;
+        }
+
+        [data-marquee-clone] {
+            display: none !important;
         }
     }
 }

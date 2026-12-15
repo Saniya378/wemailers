@@ -292,14 +292,13 @@
                     ? allReviews.filter((r) => selectedIds.includes(Number(r.id)))
                     : allReviews;
 
-                if (memberReviews.length > 0) {
-                    const repeatCount = Math.max(1, Math.ceil(4 / memberReviews.length));
-                    const halfHtml = memberReviews.map(renderReviewCard).join('').repeat(repeatCount);
+                if (memberReviews.length > 2) {
+                    const cardsHtml = memberReviews.map(renderReviewCard).join('');
                     reviewsEl.innerHTML = `
                         <div class="marquee-wrapper overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
                             <div data-review-track class="animate-marquee items-stretch" style="animation: marquee-scroll 22s linear infinite;">
-                                <div class="flex shrink-0 items-stretch gap-4 pr-4">${halfHtml}</div>
-                                <div class="flex shrink-0 items-stretch gap-4 pr-4" aria-hidden="true">${halfHtml}</div>
+                                <div class="flex shrink-0 items-stretch gap-4 pr-4">${cardsHtml}</div>
+                                <div data-marquee-clone class="flex shrink-0 items-stretch gap-4 pr-4" aria-hidden="true">${cardsHtml}</div>
                             </div>
                         </div>
                     `;
@@ -312,6 +311,11 @@
                     wrapper?.addEventListener('mouseleave', () => {
                         if (track) track.style.animationPlayState = 'running';
                     });
+                } else if (memberReviews.length > 0) {
+                    const cardsHtml = memberReviews.map(renderReviewCard).join('');
+                    reviewsEl.innerHTML = `
+                        <div class="flex flex-wrap items-stretch gap-4">${cardsHtml}</div>
+                    `;
                 } else {
                     reviewsEl.innerHTML = `<p class="text-xs text-slate-500">Client reviews will appear here as they are published.</p>`;
                 }
