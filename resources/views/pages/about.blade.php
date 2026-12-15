@@ -124,7 +124,7 @@
     {{-- Mission, Vision, Goals & Values --}}
     <section class="bg-surface-light py-10 sm:py-12">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="auto-grid-lg">
+            <div class="grid gap-6 md:grid-cols-2">
                 <article class="rounded-2xl border border-surface-border bg-white p-8">
                     <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
@@ -211,7 +211,7 @@
                 description="Core digital disciplines we combine to help businesses scale sustainably."
             />
 
-            <div class="auto-grid-lg mt-8">
+            <div class="mt-8 grid gap-6 md:grid-cols-2">
                 @foreach ($expertiseAreas as $area)
                     <div class="rounded-2xl border border-surface-border bg-white p-7">
                         <div class="flex items-start gap-4">

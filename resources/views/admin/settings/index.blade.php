@@ -40,8 +40,9 @@
                     <input id="facebook_url" name="facebook_url" type="url" value="{{ old('facebook_url', $facebookUrl) }}" placeholder="https://www.facebook.com/wemailers" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
                 </div>
                 <div class="sm:col-span-2">
-                    <label for="whatsapp_url" class="block text-sm font-semibold text-brand-navy">Company WhatsApp URL</label>
-                    <input id="whatsapp_url" name="whatsapp_url" type="url" value="{{ old('whatsapp_url', $whatsappUrl) }}" placeholder="https://wa.me/923000000000" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                    <label for="whatsapp_url" class="block text-sm font-semibold text-brand-navy">Company WhatsApp Number or URL</label>
+                    <input id="whatsapp_url" name="whatsapp_url" type="text" value="{{ old('whatsapp_url', $whatsappUrl) }}" placeholder="03001234567 or https://wa.me/923001234567" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                    <p class="mt-1 text-xs text-gray-500">Enter a direct WhatsApp number (e.g. 03001234567 or +923001234567) or a full wa.me link.</p>
                 </div>
             </div>
 
@@ -57,6 +58,23 @@
                 <div class="sm:col-span-2">
                     <label for="contact_address" class="block text-sm font-semibold text-brand-navy">Footer Address / Location</label>
                     <input id="contact_address" name="contact_address" type="text" value="{{ old('contact_address', $contactAddress) }}" placeholder="Lahore, Pakistan · Serving Global Clients" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                </div>
+            </div>
+
+            <div class="grid gap-5 border-t border-surface-border pt-5 sm:grid-cols-2">
+                <div class="sm:col-span-2">
+                    <h3 class="font-display text-sm font-bold text-brand-navy">API Configuration (Optional)</h3>
+                    <p class="mt-0.5 text-xs text-gray-500">Optional API key and webhook/endpoint URL for external integrations.</p>
+                </div>
+                <div>
+                    <label for="api_key" class="block text-sm font-semibold text-brand-navy">API Key (Optional)</label>
+                    <input id="api_key" name="api_key" type="text" value="{{ old('api_key', $apiKey) }}" placeholder="wm_live_xxxxxxxxxxxx" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 font-mono text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                    @error('api_key') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <label for="api_endpoint_url" class="block text-sm font-semibold text-brand-navy">API / Webhook URL (Optional)</label>
+                    <input id="api_endpoint_url" name="api_endpoint_url" type="url" value="{{ old('api_endpoint_url', $apiEndpointUrl) }}" placeholder="https://api.example.com/v1" class="mt-2 block w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-brand-navy focus:border-brand-primary focus:outline-none">
+                    @error('api_endpoint_url') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                 </div>
             </div>
 

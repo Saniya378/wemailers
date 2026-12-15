@@ -1,7 +1,16 @@
 @php
     $linkedinUrl = \App\Models\Setting::getValue('linkedin_url') ?: 'https://www.linkedin.com/company/wemailer-pvt-limited/';
     $facebookUrl = \App\Models\Setting::getValue('facebook_url') ?: 'https://www.facebook.com/wemailers';
-    $whatsappUrl = \App\Models\Setting::getValue('whatsapp_url') ?: 'https://wa.me/923000000000';
+    $whatsappRaw = trim((string) (\App\Models\Setting::getValue('whatsapp_url') ?: 'https://wa.me/923000000000'));
+    if ($whatsappRaw !== '' && ! str_starts_with($whatsappRaw, 'http://') && ! str_starts_with($whatsappRaw, 'https://')) {
+        $waDigits = preg_replace('/\D+/', '', $whatsappRaw) ?? '';
+        if (str_starts_with($waDigits, '0')) {
+            $waDigits = '92'.substr($waDigits, 1);
+        }
+        $whatsappUrl = $waDigits !== '' ? 'https://wa.me/'.$waDigits : 'https://wa.me/923000000000';
+    } else {
+        $whatsappUrl = $whatsappRaw;
+    }
     $contactEmail = \App\Models\Setting::getValue('contact_email') ?: 'hello@wemailers.com';
     $contactPhone = \App\Models\Setting::getValue('contact_phone') ?: '+92 300 000 0000';
     $contactAddress = \App\Models\Setting::getValue('contact_address') ?: 'Lahore, Pakistan · Serving Global Clients';
