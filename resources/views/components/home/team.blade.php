@@ -42,7 +42,7 @@
             @endif
         </div>
 
-        <div class="auto-grid-lg mt-8">
+        <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($teamMembers as $index => $member)
                 <article
                     data-team-card
@@ -196,12 +196,8 @@
 
                 {{-- 6. Portfolio Projects Section (Before Client Reviews) --}}
                 <div data-modal-portfolio-section class="hidden rounded-2xl border border-surface-border bg-white p-5 shadow-2xs">
-                    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div class="mb-4 flex items-center justify-between gap-2">
                         <h3 class="text-xs font-bold uppercase tracking-wider text-brand-navy">Portfolio</h3>
-                        <a href="{{ route('portfolio') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-primary hover:text-black">
-                            <span>View All Portfolio</span>
-                            <span aria-hidden="true">&rarr;</span>
-                        </a>
                     </div>
                     <div data-modal-portfolio></div>
                 </div>
@@ -310,6 +306,7 @@
 
                 const memberProjects = Array.isArray(m.portfolio_projects) ? m.portfolio_projects : [];
                 if (memberProjects.length > 0 && portfolioSectionEl && portfolioEl) {
+                    const isSingle = memberProjects.length === 1;
                     const projCards = memberProjects.map((proj) => {
                         const blocks = Array.isArray(proj.content_blocks) ? proj.content_blocks : [];
                         const firstImgBlock = blocks.find((b) => b.type === 'image' && b.url);
@@ -319,22 +316,24 @@
                         const firstFileBlock = blocks.find((b) => b.type === 'file' && b.url);
                         const skills = Array.isArray(proj.skills) ? proj.skills : [];
                         return `
-                            <div class="w-[260px] shrink-0 snap-start overflow-hidden rounded-xl border border-surface-border bg-surface-light/40 shadow-2xs sm:w-[290px]">
-                                ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(proj.title)}" class="aspect-[16/10] w-full border-b border-surface-border object-cover">` : ''}
-                                <div class="p-3.5">
-                                    <h4 class="font-display text-sm font-bold text-brand-navy">${escapeHtml(proj.title)}</h4>
-                                    ${proj.role ? `<p class="mt-0.5 text-[11px] font-semibold text-brand-primary">${escapeHtml(proj.role)}</p>` : ''}
-                                    ${proj.description ? `<p class="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600">${escapeHtml(proj.description)}</p>` : ''}
-                                    ${skills.length > 0 ? `<div class="mt-2.5 flex flex-wrap gap-1">${skills.slice(0, 4).map((s) => `<span class="rounded-md border border-surface-border bg-white px-2 py-0.5 text-[10px] font-medium text-brand-navy">${escapeHtml(s)}</span>`).join('')}</div>` : ''}
-                                    <div class="mt-2.5 flex flex-wrap items-center gap-3">
-                                        ${linkUrl ? `<a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-primary hover:text-black"><span>View Project</span><span aria-hidden="true">&rarr;</span></a>` : ''}
-                                        ${firstFileBlock ? `<a href="${escapeHtml(firstFileBlock.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-navy hover:text-brand-primary"><span>View Attachment</span></a>` : ''}
-                                    </div>
+                            <div class="${isSingle ? 'mx-auto w-full max-w-md' : 'w-full'} overflow-hidden rounded-2xl border border-surface-border bg-white shadow-xs transition-all duration-200 hover:border-brand-primary/40 hover:shadow-md">
+                                ${cover ? `<div class="aspect-[16/10] w-full overflow-hidden border-b border-surface-border bg-surface-light"><img src="${escapeHtml(cover)}" alt="${escapeHtml(proj.title)}" class="h-full w-full object-cover"></div>` : ''}
+                                <div class="p-4 sm:p-5">
+                                    <h4 class="font-display text-base font-bold text-brand-navy">${escapeHtml(proj.title)}</h4>
+                                    ${proj.role ? `<p class="mt-0.5 text-xs font-semibold text-brand-primary">${escapeHtml(proj.role)}</p>` : ''}
+                                    ${proj.description ? `<p class="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600">${escapeHtml(proj.description)}</p>` : ''}
+                                    ${skills.length > 0 ? `<div class="mt-3 flex flex-wrap gap-1.5">${skills.slice(0, 4).map((s) => `<span class="rounded-full border border-surface-border bg-surface-light px-2.5 py-0.5 text-[11px] font-medium text-brand-navy">${escapeHtml(s)}</span>`).join('')}</div>` : ''}
+                                    ${(linkUrl || firstFileBlock) ? `<div class="mt-4 flex flex-wrap items-center gap-2.5 border-t border-surface-border pt-3">
+                                        ${linkUrl ? `<a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-brand-primary px-3 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-black"><span>View Project</span><span aria-hidden="true">&rarr;</span></a>` : ''}
+                                        ${firstFileBlock ? `<a href="${escapeHtml(firstFileBlock.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-surface-border bg-white px-3 py-1 text-[11px] font-semibold text-brand-navy transition-colors hover:border-brand-primary hover:text-brand-primary"><span>View Attachment</span></a>` : ''}
+                                    </div>` : ''}
                                 </div>
                             </div>
                         `;
                     }).join('');
-                    portfolioEl.innerHTML = `<div class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">${projCards}</div>`;
+                    portfolioEl.innerHTML = isSingle
+                        ? `<div class="flex justify-center">${projCards}</div>`
+                        : `<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">${projCards}</div>`;
                     portfolioSectionEl.classList.remove('hidden');
                 } else if (portfolioSectionEl && portfolioEl) {
                     portfolioEl.innerHTML = '';

@@ -139,13 +139,10 @@ class TeamMember extends Model
             $query = self::query()->active()->ordered();
 
             if ($featuredOnly) {
-                $query->whereIn('sort_order', [1, 2, 3])->limit(3);
+                $query->limit(3);
             }
 
-            $records = $query->get();
-
-            if ($records->isNotEmpty()) {
-                return $records->map(fn (self $member): array => [
+            return $query->get()->map(fn (self $member): array => [
                     'id' => $member->id,
                     'name' => $member->name,
                     'designation' => $member->designation,
@@ -189,7 +186,6 @@ class TeamMember extends Model
                     'upwork_url' => $member->upwork_url,
                     'fiverr_url' => $member->fiverr_url,
                 ]);
-            }
         }
 
         return collect(self::defaultMembers())->map(fn (array $member, int $index): array => [
