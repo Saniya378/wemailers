@@ -26,7 +26,7 @@ class TeamMemberController extends Controller
         $nextOrder = ((int) (TeamMember::query()->max('sort_order') ?? 0)) + 1;
 
         return view('admin.team.form', [
-            'member' => new TeamMember(['is_active' => true, 'sort_order' => $nextOrder, 'review_ids' => []]),
+            'member' => new TeamMember(['is_active' => true, 'sort_order' => $nextOrder, 'portfolio_projects' => [], 'review_ids' => []]),
             'reviews' => ClientReview::publicList(),
             'isEdit' => false,
         ]);
@@ -69,6 +69,20 @@ class TeamMemberController extends Controller
 
         if ($team->intro_video_url && ! str_starts_with($team->intro_video_url, 'http')) {
             Storage::disk('public')->delete($team->intro_video_url);
+        }
+
+        foreach ($team->portfolio_projects ?? [] as $proj) {
+            foreach ($proj['images'] ?? [] as $imgPath) {
+                if (is_string($imgPath) && str_starts_with($imgPath, 'storage/')) {
+                    Storage::disk('public')->delete(substr($imgPath, strlen('storage/')));
+                }
+            }
+            foreach ($proj['content_blocks'] ?? [] as $block) {
+                $path = $block['path'] ?? null;
+                if (is_string($path) && str_starts_with($path, 'storage/')) {
+                    Storage::disk('public')->delete(substr($path, strlen('storage/')));
+                }
+            }
         }
 
         $team->delete();
@@ -116,12 +130,103 @@ class TeamMemberController extends Controller
             $introVideoUrl = $request->file('intro_video')->store('team/videos', 'public');
         }
 
+        $oldProjectImages = collect($existing?->portfolio_projects ?? [])
+            ->flatMap(function (array $p): array {
+                $paths = $p['images'] ?? [];
+                foreach ($p['content_blocks'] ?? [] as $b) {
+                    if (! empty($b['path'])) {
+                        $paths[] = $b['path'];
+                    }
+                }
+
+                return $paths;
+            })
+            ->filter(fn ($path): bool => is_string($path) && str_starts_with($path, 'storage/'))
+            ->values()
+            ->all();
+
+        $portfolioProjects = [];
+        $retainedProjectImages = [];
+        $rawProjects = $request->input('portfolio_projects', []);
+
+        if (is_array($rawProjects)) {
+            foreach ($rawProjects as $index => $rawProj) {
+                $title = trim((string) ($rawProj['title'] ?? ''));
+                if ($title === '') {
+                    continue;
+                }
+
+                $images = [];
+                foreach ($rawProj['existing_images'] ?? [] as $existingImg) {
+                    if (is_string($existingImg) && trim($existingImg) !== '') {
+                        $clean = trim($existingImg);
+                        $images[] = $clean;
+                        $retainedProjectImages[] = $clean;
+                    }
+                }
+
+                foreach ($request->file("portfolio_projects.{$index}.images", []) as $file) {
+                    if ($file && $file->isValid()) {
+                        $stored = 'storage/'.$file->store('team/portfolio', 'public');
+                        $images[] = $stored;
+                        $retainedProjectImages[] = $stored;
+                    }
+                }
+
+                $contentBlocks = [];
+                foreach ($rawProj['content_blocks'] ?? [] as $bIdx => $rawBlock) {
+                    $type = $rawBlock['type'] ?? '';
+                    if (in_array($type, ['text', 'link'], true)) {
+                        $val = trim((string) ($rawBlock['value'] ?? ''));
+                        if ($val !== '') {
+                            $contentBlocks[] = ['type' => $type, 'value' => $val];
+                        }
+                    } elseif (in_array($type, ['image', 'video', 'file'], true)) {
+                        $path = trim((string) ($rawBlock['existing_path'] ?? ''));
+                        if ($request->hasFile("portfolio_projects.{$index}.content_blocks.{$bIdx}.file")) {
+                            $uploaded = $request->file("portfolio_projects.{$index}.content_blocks.{$bIdx}.file");
+                            $folder = match ($type) {
+                                'video' => 'team/portfolio/videos',
+                                'file' => 'team/portfolio/files',
+                                default => 'team/portfolio',
+                            };
+                            $path = 'storage/'.$uploaded->store($folder, 'public');
+                        }
+                        if ($path !== '') {
+                            $retainedProjectImages[] = $path;
+                            if ($type === 'image') {
+                                $images[] = $path;
+                            }
+                            $contentBlocks[] = ['type' => $type, 'path' => $path];
+                        }
+                    }
+                }
+
+                $portfolioProjects[] = [
+                    'title' => $title,
+                    'role' => trim((string) ($rawProj['role'] ?? '')),
+                    'description' => trim((string) ($rawProj['description'] ?? '')),
+                    'skills' => trim((string) ($rawProj['skills'] ?? '')),
+                    'url' => trim((string) ($rawProj['url'] ?? '')),
+                    'images' => array_values(array_unique($images)),
+                    'content_blocks' => $contentBlocks,
+                ];
+            }
+        }
+
+        foreach ($oldProjectImages as $oldPath) {
+            if (! in_array($oldPath, $retainedProjectImages, true)) {
+                Storage::disk('public')->delete(substr($oldPath, strlen('storage/')));
+            }
+        }
+
         return [
             'name' => $validated['name'],
             'designation' => $validated['designation'],
             'profile_title' => $validated['profile_title'] ?? null,
             'profile_description' => $validated['profile_description'] ?? null,
             'intro_video_url' => $introVideoUrl ?: null,
+            'portfolio_projects' => $portfolioProjects,
             'review_ids' => array_values(array_map('intval', $validated['review_ids'] ?? [])),
             'monogram' => strtoupper($validated['monogram']),
             'linkedin_url' => $validated['linkedin_url'] ?? null,

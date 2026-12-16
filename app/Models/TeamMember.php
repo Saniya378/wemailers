@@ -20,6 +20,7 @@ class TeamMember extends Model
         'profile_title',
         'profile_description',
         'intro_video_url',
+        'portfolio_projects',
         'review_ids',
         'photo_path',
         'monogram',
@@ -41,6 +42,7 @@ class TeamMember extends Model
         return [
             'is_active' => 'boolean',
             'sort_order' => 'integer',
+            'portfolio_projects' => 'array',
             'review_ids' => 'array',
         ];
     }
@@ -151,6 +153,34 @@ class TeamMember extends Model
                     'profile_description' => $member->profile_description ?: ($member->designation.' at WeMailers Pvt. Ltd., helping businesses grow through measurable email marketing, automation, and digital acquisition.'),
                     'intro_video_url' => $member->resolvedIntroVideoUrl(),
                     'intro_video_embed' => $member->introVideoEmbedUrl(),
+                    'portfolio_projects' => collect($member->portfolio_projects ?? [])->map(function (array $proj): array {
+                        $images = collect($proj['images'] ?? [])
+                            ->filter(fn ($path): bool => is_string($path) && $path !== '')
+                            ->map(fn (string $path): string => str_starts_with($path, 'http') ? $path : asset($path))
+                            ->values()
+                            ->all();
+
+                        $contentBlocks = collect($proj['content_blocks'] ?? [])->map(function (array $b): array {
+                            $type = $b['type'] ?? '';
+                            $path = $b['path'] ?? '';
+
+                            return [
+                                'type' => $type,
+                                'value' => $b['value'] ?? '',
+                                'url' => $path !== '' ? (str_starts_with($path, 'http') ? $path : asset($path)) : '',
+                            ];
+                        })->values()->all();
+
+                        return [
+                            'title' => $proj['title'] ?? '',
+                            'role' => $proj['role'] ?? '',
+                            'description' => $proj['description'] ?? '',
+                            'skills' => array_values(array_filter(array_map('trim', explode(',', (string) ($proj['skills'] ?? ''))))),
+                            'url' => $proj['url'] ?? '',
+                            'images' => $images,
+                            'content_blocks' => $contentBlocks,
+                        ];
+                    })->values()->all(),
                     'review_ids' => $member->review_ids ?? [],
                     'photo' => $member->resolvedPhotoUrl(),
                     'monogram' => $member->monogram,
@@ -170,6 +200,7 @@ class TeamMember extends Model
             'profile_description' => $member['designation'].' at WeMailers Pvt. Ltd., helping businesses grow through measurable email marketing, automation, and digital acquisition.',
             'intro_video_url' => null,
             'intro_video_embed' => null,
+            'portfolio_projects' => [],
             'review_ids' => [],
             'photo' => $member['photo_path'] ? asset($member['photo_path']) : null,
             'monogram' => $member['monogram'],

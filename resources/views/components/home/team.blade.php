@@ -194,7 +194,19 @@
                     <div data-modal-video class="overflow-hidden rounded-xl border border-surface-border bg-surface-light"></div>
                 </div>
 
-                {{-- 6. Auto-Scrolling Reviews Section from Reviews Page --}}
+                {{-- 6. Portfolio Projects Section (Before Client Reviews) --}}
+                <div data-modal-portfolio-section class="hidden rounded-2xl border border-surface-border bg-white p-5 shadow-2xs">
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-brand-navy">Portfolio</h3>
+                        <a href="{{ route('portfolio') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-primary hover:text-black">
+                            <span>View All Portfolio</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                    <div data-modal-portfolio></div>
+                </div>
+
+                {{-- 7. Auto-Scrolling Reviews Section from Reviews Page --}}
                 <div class="rounded-2xl border border-surface-border bg-surface-light/60 p-5">
                     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <h3 class="text-xs font-bold uppercase tracking-wider text-brand-navy">Client Reviews</h3>
@@ -232,6 +244,8 @@
             const titleEl = modal.querySelector('[data-modal-title]');
             const descEl = modal.querySelector('[data-modal-description]');
             const videoEl = modal.querySelector('[data-modal-video]');
+            const portfolioSectionEl = modal.querySelector('[data-modal-portfolio-section]');
+            const portfolioEl = modal.querySelector('[data-modal-portfolio]');
             const reviewsEl = modal.querySelector('[data-modal-reviews]');
             const closeBtn = modal.querySelector('[data-team-modal-close]');
 
@@ -278,13 +292,53 @@
 
                 if (m.intro_video_embed) {
                     const sep = m.intro_video_embed.includes('?') ? '&' : '?';
-                    videoEl.innerHTML = `<iframe src="${m.intro_video_embed}${sep}autoplay=1&mute=1" title="${m.name} intro video" class="aspect-video w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                    videoEl.innerHTML = `<iframe src="${m.intro_video_embed}${sep}autoplay=1" title="${m.name} intro video" class="aspect-video w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
                 } else if (m.intro_video_url) {
-                    videoEl.innerHTML = `<video src="${m.intro_video_url}" autoplay muted loop playsinline controls class="aspect-video w-full bg-black"></video>`;
+                    videoEl.innerHTML = `<video src="${m.intro_video_url}" autoplay loop playsinline controls class="aspect-video w-full bg-black"></video>`;
                     const vid = videoEl.querySelector('video');
-                    vid?.play?.().catch(() => {});
+                    if (vid) {
+                        vid.muted = false;
+                        vid.volume = 1;
+                        vid.play().catch(() => {
+                            vid.muted = true;
+                            vid.play().catch(() => {});
+                        });
+                    }
                 } else {
                     videoEl.innerHTML = `<div class="flex aspect-video w-full flex-col items-center justify-center px-4 text-center text-slate-500"><svg class="h-9 w-9 text-brand-primary/60" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" /></svg><p class="mt-2 text-xs font-medium">Intro video will be added soon.</p></div>`;
+                }
+
+                const memberProjects = Array.isArray(m.portfolio_projects) ? m.portfolio_projects : [];
+                if (memberProjects.length > 0 && portfolioSectionEl && portfolioEl) {
+                    const projCards = memberProjects.map((proj) => {
+                        const blocks = Array.isArray(proj.content_blocks) ? proj.content_blocks : [];
+                        const firstImgBlock = blocks.find((b) => b.type === 'image' && b.url);
+                        const cover = firstImgBlock ? firstImgBlock.url : (Array.isArray(proj.images) && proj.images.length > 0 ? proj.images[0] : null);
+                        const firstLinkBlock = blocks.find((b) => b.type === 'link' && b.value);
+                        const linkUrl = proj.url || (firstLinkBlock ? firstLinkBlock.value : '');
+                        const firstFileBlock = blocks.find((b) => b.type === 'file' && b.url);
+                        const skills = Array.isArray(proj.skills) ? proj.skills : [];
+                        return `
+                            <div class="w-[260px] shrink-0 snap-start overflow-hidden rounded-xl border border-surface-border bg-surface-light/40 shadow-2xs sm:w-[290px]">
+                                ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(proj.title)}" class="aspect-[16/10] w-full border-b border-surface-border object-cover">` : ''}
+                                <div class="p-3.5">
+                                    <h4 class="font-display text-sm font-bold text-brand-navy">${escapeHtml(proj.title)}</h4>
+                                    ${proj.role ? `<p class="mt-0.5 text-[11px] font-semibold text-brand-primary">${escapeHtml(proj.role)}</p>` : ''}
+                                    ${proj.description ? `<p class="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600">${escapeHtml(proj.description)}</p>` : ''}
+                                    ${skills.length > 0 ? `<div class="mt-2.5 flex flex-wrap gap-1">${skills.slice(0, 4).map((s) => `<span class="rounded-md border border-surface-border bg-white px-2 py-0.5 text-[10px] font-medium text-brand-navy">${escapeHtml(s)}</span>`).join('')}</div>` : ''}
+                                    <div class="mt-2.5 flex flex-wrap items-center gap-3">
+                                        ${linkUrl ? `<a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-primary hover:text-black"><span>View Project</span><span aria-hidden="true">&rarr;</span></a>` : ''}
+                                        ${firstFileBlock ? `<a href="${escapeHtml(firstFileBlock.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-navy hover:text-brand-primary"><span>View Attachment</span></a>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    portfolioEl.innerHTML = `<div class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">${projCards}</div>`;
+                    portfolioSectionEl.classList.remove('hidden');
+                } else if (portfolioSectionEl && portfolioEl) {
+                    portfolioEl.innerHTML = '';
+                    portfolioSectionEl.classList.add('hidden');
                 }
 
                 const selectedIds = Array.isArray(m.review_ids) ? m.review_ids.map(Number) : [];
